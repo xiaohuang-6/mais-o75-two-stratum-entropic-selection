@@ -1,0 +1,38 @@
+# Verification Output Summary — MAIS-O75 (Two-Stratum Entropic Selection)
+
+## 1. Symbolic Verification (`python3 -I -B verify.py`)
+```
+[PASS] Part (a): Exact PDE cancellation, boundary identities, and Lyapunov formula verified.
+[PASS] Part (b): Z_coef = 38.0262313951, lam1_upper_coef = 0.4747792777.
+[PASS] Part (c): Log-separability, cos-coordinate generators, and OU variance 3/4 verified.
+ALL MAIS-O75 SYMBOLIC CHECKS PASSED.
+```
+
+## 2. Independent Numerical Verification (`independent_check.py`, Slurm `et3` job `3392897`)
+Total runtime on `et3`: `309.62 s` (full machine-readable JSON in `independent_check.json`).
+
+### Part (a): Isotropic Langevin Exit Time from `(0, pi/2)` ($\rho = 0.4$)
+Predicted asymptotic: $\varepsilon \mathbb{E}[\tau_H] \to \tfrac{1}{2}\cos^2(0.4) = 0.424177$.
+- $\varepsilon = 0.08$ (`4,000` paths, `0` unfinished): `mean_tau = 6.1532`, `eps * mean_tau = 0.49226 ± 0.00568`
+- $\varepsilon = 0.04$ (`4,000` paths, `0` unfinished): `mean_tau = 11.9322`, `eps * mean_tau = 0.47729 ± 0.00557`
+- $\varepsilon = 0.02$ (`4,000` paths, `0` unfinished): `mean_tau = 23.1840`, `eps * mean_tau = 0.46368 ± 0.00541`
+- $\varepsilon = 0.01$ (`4,000` paths, `0` unfinished): `mean_tau = 45.1615`, `eps * mean_tau = 0.45161 ± 0.00529`
+
+### Part (b): Gibbs Partition Function and Spectral Gap ($\mathbb{T}^2$ Generator)
+Exact asymptotics: $Z_\varepsilon \varepsilon^{-1/4} \to 38.026231$, upper bound $\lambda_1(-\mathcal{L}_\varepsilon)\varepsilon^{-5/4} \le 0.474779 + o(1)$.
+- `eps = 0.02` (`160x160`): `Z * eps^(-1/4) = 37.6327`, `lam1 * eps^(-5/4) = 0.50530`
+- `eps = 0.01` (`200x200`): `Z * eps^(-1/4) = 37.7437`, `lam1 * eps^(-5/4) = 0.49855` (full periodic `T^2` check: `lam1 = 0.00157651` vs Neumann `0.00157656`)
+- `eps = 0.005` (`240x240`): `Z * eps^(-1/4) = 37.8243`, `lam1 * eps^(-5/4) = 0.49407`
+- `eps = 0.0025` (`280x280`): `Z * eps^(-1/4) = 37.8823`, `lam1 * eps^(-5/4) = 0.49084`
+- `eps = 0.00125` (`320x320`): `Z * eps^(-1/4) = 37.9239`, `lam1 * eps^(-5/4) = 0.48835`
+- Fitted log-log slope (last 3 points): `1.258397` (exact exponent `a = 5/4 = 1.25`).
+
+### Part (c): Degenerate Noise Hitting Distribution
+From `X_0 = (pi/4, pi/2)` (`5,000` paths each):
+- `eps = 0.02`: `frac_hit_x0 = 1.0`, `mean_sigma = 0.17620` (pred `0.17329`), `sample_var_Z = 0.7817` (pred `0.75`)
+- `eps = 0.005`: `frac_hit_x0 = 1.0`, `mean_sigma = 0.17405` (pred `0.17329`), `sample_var_Z = 0.7344` (pred `0.75`)
+- `eps = 0.001`: `frac_hit_x0 = 1.0`, `mean_sigma = 0.17393` (pred `0.17329`), `sample_var_Z = 0.7310` (pred `0.75`)
+Compact test points:
+- `(0.4, 1.1)` (`vertical_regime`): `frac_vertical_hit = 1.0`, `mean_landing_coord = 1.00618` (pred `1.00667`)
+- `(1.1, 0.4)` (`horizontal_regime`): `frac_horizontal_hit = 1.0`, `mean_landing_coord = 1.07809` (pred `1.07852`)
+- `(2.6, 1.8)` (`vertical_right_cell`): `frac_vertical_hit = 1.0`, `mean_landing_coord = 1.88576` (pred `1.88539`)

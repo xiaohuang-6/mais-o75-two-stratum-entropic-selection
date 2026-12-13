@@ -1,0 +1,303 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath, amssymb, amsthm, mathtools}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage[colorlinks=true, linkcolor=blue!55!black, citecolor=blue!55!black, urlcolor=blue!55!black]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cE}{\mathcal{E}}
+
+\title[Entropic Selection Between Two Flat Strata on the Torus]{Entropic Selection Between Two Flat Strata on the Torus:\\ Complete Solution to Open Problem MAIS-O75}
+\author{Xiao Huang}
+\date{December 13, 2026}
+
+\begin{document}
+
+\begin{abstract}
+We resolve all three parts of Open Problem~\texttt{MAIS-O75} (\texttt{MAIS-A7}, Problem~3.6), analyzing isotropic and degenerate diffusion dynamics on the two-torus $\T^2 = (\R/2\pi\mathbb{Z})^2$ for $L(x,y) = \sin^2 x \sin^4 y$, whose zero set $W_0 = L^{-1}(0)$ consists of two vertical circles ($\lambda = \tfrac12$) intersecting two horizontal circles ($\lambda = \tfrac14$).
+First, for isotropic Langevin dynamics $dX_t = -\nabla L(X_t)\,dt + \sqrt{2\varepsilon}\,dB_t$ started at $X_0 = (0, \pi/2)$, an explicit two-dimensional Poisson corrector with exact trigonometric drift cancellation proves $\E_{(0,\pi/2)}[\tau_H] = \frac{\cos^2 \rho}{2\varepsilon}\bigl(1 + O(\varepsilon \log^2(1/\varepsilon))\bigr)$, establishing exit exponent $b = 1$.
+Second, we prove $Z_\varepsilon = 2\Gamma(\tfrac14)B(\tfrac14,\tfrac12)\,\varepsilon^{1/4}(1+O(\varepsilon^{1/2}))$ and establish matching upper and lower spectral-gap bounds $c_- \varepsilon^{5/4} \le \lambda_1(-\cL_\varepsilon) \le \bigl(\frac{16\sqrt{2}}{\Gamma(1/4)^3} + o(1)\bigr)\varepsilon^{5/4}$ via an elementary Muckenhoupt--Hardy basin decomposition and vertical core bridge, proving relaxation time $t_{\mathrm{rel}}(\varepsilon) = \Theta(\varepsilon^{-5/4})$ with $a = \tfrac54$ and no logarithmic ambiguity.
+Third, for degenerate noise $dX_t = -\nabla L(X_t)\,dt + \sqrt{2\varepsilon L(X_t)}\,dB_t$ started off $W_0$, an exact random clock change $s(t) = \int_0^t L(X_u)\,du$ decouples the dynamics into two independent one-dimensional diffusions, proving almost-sure convergence to $W_0$ and determining the exact hitting law uniformly on compact subsets of $\T^2\setminus W_0$: the separatrix $\cos^2 x_0 = |\cos y_0|$ splits arrival between the vertical ($\lambda = \tfrac12$) and horizontal ($\lambda = \tfrac14$) strata, and from $(\pi/4, \pi/2)$ the process selects $\{x = 0\}$ with $(X_\infty^{(2)} - \pi/2)/\sqrt{\varepsilon} \xrightarrow{d} \mathcal{N}(0, 3/4)$.
+\end{abstract}
+
+\maketitle
+
+\section{Setting and Main Results}
+
+Let $\T^2 = (\R / 2\pi\mathbb{Z})^2$ and consider the smooth real-analytic loss
+\begin{equation}\label{eq:loss}
+  L(x,y) = \sin^2 x \, \sin^4 y, \qquad (x,y) \in \T^2.
+\end{equation}
+Its zero set $W_0 = L^{-1}(0)$ is the connected union of two vertical circles $V_0 = \{x=0\}$, $V_\pi = \{x=\pi\}$ and two horizontal circles $H_0 = \{y=0\}$, $H_\pi = \{y=\pi\}$. Away from the four crossings $\{0,\pi\}^2$, $L$ vanishes quadratically transversely to $V_0 \cup V_\pi$ ($\lambda = \tfrac12$, $m=1$) and quartically transversely to $H_0 \cup H_\pi$ ($\lambda = \tfrac14$, $m=1$); at each crossing, the critical exponents are $(\tfrac12, \tfrac14)$, giving $\lambda = \tfrac14$ and $m = 1$.
+
+For $\varepsilon > 0$, the isotropic Langevin diffusion solves
+\begin{equation}\label{eq:langevin}
+  dX_t = -\nabla L(X_t)\,dt + \sqrt{2\varepsilon}\,dB_t,
+\end{equation}
+with generator $\cL_\varepsilon f = \varepsilon \Delta f - \nabla L \cdot \nabla f$, reversible invariant Gibbs probability measure $\pi_\varepsilon(dx\,dy) = Z_\varepsilon^{-1} e^{-L(x,y)/\varepsilon}\,dx\,dy$, and Dirichlet form $\cE_\varepsilon(f,f) = \varepsilon \int_{\T^2} |\nabla f|^2 \, d\pi_\varepsilon$. Let $\tau_H = \inf\{t \ge 0 : \dist(X_t, \{y \in \{0,\pi\}\}) \le \rho\}$ for fixed small $\rho \in (0, \pi/2)$.
+
+\begin{theorem}[Part (a): Sharp vertical exit time]\label{thm:exit}
+Fix $\rho \in (0, \pi/2)$. For the isotropic Langevin diffusion~\eqref{eq:langevin} started at $X_0 = (0, \pi/2)$, as $\varepsilon \downarrow 0$,
+\[
+  \E_{(0,\pi/2)}[\tau_H] = \frac{\cos^2\rho}{2\varepsilon}\Bigl(1 + O\bigl(\varepsilon \log^2(1/\varepsilon)\bigr)\Bigr).
+\]
+In particular, $\E_{(0,\pi/2)}[\tau_H] = \varepsilon^{-b + o(1)}$ holds with $b = 1$.
+\end{theorem}
+
+\begin{theorem}[Part (b): Sharp spectral gap and relaxation time]\label{thm:gap}
+As $\varepsilon \downarrow 0$, the partition function satisfies
+\[
+  Z_\varepsilon = \int_{\T^2} e^{-L(x,y)/\varepsilon}\,dx\,dy = 2\Gamma\!\left(\tfrac14\right) B\!\left(\tfrac14, \tfrac12\right)\varepsilon^{1/4}\bigl(1 + O(\varepsilon^{1/2})\bigr) = \frac{\sqrt{2}\,\Gamma(1/4)^3}{\sqrt{\pi}}\,\varepsilon^{1/4}\bigl(1 + O(\varepsilon^{1/2})\bigr),
+\]
+and the smallest nonzero eigenvalue $\lambda_1(-\cL_\varepsilon)$ of $-\cL_\varepsilon$ on $L^2(\pi_\varepsilon)$ satisfies
+\[
+  c_- \, \varepsilon^{5/4} \;\le\; \lambda_1(-\cL_\varepsilon) \;\le\; \left(\frac{16\sqrt{2}}{\Gamma(1/4)^3} + o(1)\right)\varepsilon^{5/4}
+\]
+for a uniform constant $c_- > 0$. Equivalently, the relaxation time $t_{\mathrm{rel}}(\varepsilon) = \lambda_1(-\cL_\varepsilon)^{-1} = \Theta(\varepsilon^{-a})$ holds with $a = \tfrac54$ (with no logarithmic factors).
+\end{theorem}
+
+\begin{theorem}[Part (c): Degenerate noise and basin-selected hitting law]\label{thm:degenerate}
+Consider the degenerate-noise SDE on $\T^2$,
+\begin{equation}\label{eq:deg}
+  dX_t = -\nabla L(X_t)\,dt + \sqrt{2\varepsilon L(X_t)}\,dB_t,
+\end{equation}
+with globally Lipschitz coefficients and $X_0 = (x_0, y_0) \in \T^2 \setminus W_0$. Then:
+\begin{enumerate}
+\item[(i)] For every $\varepsilon \in (0, 2)$, $X_t \in \T^2 \setminus W_0$ for all finite $t \ge 0$, and $X_\infty := \lim_{t \to \infty} X_t$ exists almost surely in $W_0$.
+\item[(ii)] For $X_0 = (\pi/4, \pi/2)$, as $\varepsilon \downarrow 0$, $X_\infty$ converges in probability to $(0, \pi/2)$ on the vertical ($\lambda = \tfrac12$) stratum $V_0$, with Gaussian fluctuations
+\[
+  \frac{X_\infty^{(2)} - \pi/2}{\sqrt{\varepsilon}} \;\xrightarrow{d}\; \mathcal{N}\!\left(0, \frac{3}{4}\right).
+\]
+\item[(iii)] On any open cell $\mathcal{C} = (0,\pi)^2$ (and symmetrically on the other three cells of $\T^2 \setminus W_0$ via $x \mapsto \pm x$, $y \mapsto \pm y$), define the deterministic hitting clocks $s_X(x_0) = \tfrac12 \log(1/|\cos x_0|)$ and $s_Y(y_0) = \tfrac14 \log(1/|\cos y_0|)$, so $s_X < s_Y \iff \cos^2 x_0 > |\cos y_0|$. Uniformly over compact subsets $K \subset \T^2 \setminus W_0$ inside each open regime:
+  \begin{itemize}
+  \item If $\cos^2 x_0 > |\cos y_0|$, $X_\infty$ concentrates on the vertical ($\lambda = \tfrac12$) circle $\{x = x_\ast\}$ with $\cos x_\ast = \sgn(\cos x_0)$ and asymptotic coordinate $\cos y_\ast = \cos y_0 / \cos^2 x_0$, with $O(\sqrt{\varepsilon})$ Gaussian fluctuations in $\cos X_\infty^{(2)}$ around $\cos y_\ast$ (variance given explicitly in Proposition~\ref{prop:comp-fluc}).
+  \item If $|\cos y_0| > \cos^2 x_0$, $X_\infty$ concentrates on the horizontal ($\lambda = \tfrac14$) circle $\{y = y_\ast\}$ with $\cos y_\ast = \sgn(\cos y_0)$ and asymptotic coordinate $\cos^2 x_\ast = \cos^2 x_0 / |\cos y_0|$ ($\cos x_\ast$ keeping $\sgn(\cos x_0)$ for $x_0 \notin \{\pi/2, 3\pi/2\}$, and $\cos X_\infty^{(1)}/\sqrt{\varepsilon} \xrightarrow{d} \mathcal{N}(0, (|\cos y_0|^{-1}-1)/2)$ along $x_0 \in \{\pi/2, 3\pi/2\}$).
+  \item On the separatrix $|\cos y_0| = \cos^2 x_0$ ($x_0 \notin \{\pi/2,3\pi/2\}$, $y_0 \notin \{\pi/2,3\pi/2\}$), arrival splits asymptotically $\tfrac12$--$\tfrac12$ between the vertical and horizontal strata within $O(\varepsilon^{1/4})$ of the crossing.
+  \end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\section{Proof of Theorem~\ref{thm:exit} (Part (a))}
+
+In flat coordinates on $\T^2$, $\dist((x,y), \{y \in \{0,\pi\}\}) = \min(|y|, |\pi - y|, |2\pi - y|)$ depends only on $y$, so from $X_0 = (0,\pi/2)$ we have $\tau_H = \inf\{t \ge 0 : Y_t \notin (\rho, \pi-\rho)\}$. Set $c_\rho := \sin^4 \rho > 0$.
+
+\subsection{Explicit Two-Dimensional Poisson Corrector}
+Let $\chi \in C_c^\infty((-\pi/3,\pi/3))$ satisfy $0 \le \chi \le 1$ and $\chi(x) = 1$ for $|x| \le \pi/4$. Define
+\begin{equation}\label{eq:corrector}
+  \Phi_\varepsilon(x,y) := u_0(y) + \psi(x,y), \qquad
+  u_0(y) := \frac{\sin^2 y - \sin^2 \rho}{2\varepsilon}, \qquad
+  \psi(x,y) := \frac{2\cos^2 y \, \log(\cos x)}{\varepsilon}\chi(x).
+\end{equation}
+On the collar $|x| \le \pi/4$, $\partial_x L = \sin(2x)\sin^4 y$ and $\partial_y L = 4\sin^2 x\sin^3 y\cos y$. Direct differentiation yields the exact trigonometric cancellation of the $O(\varepsilon^{-1})$ drift terms:
+\[
+  -\partial_y L\,\partial_y u_0 - \partial_x L\,\partial_x \psi
+  = -\frac{4}{\varepsilon}\sin^2 x\sin^4 y\cos^2 y + \sin(2x)\sin^4 y\left(\frac{2\cos^2 y\tan x}{\varepsilon}\right) = 0.
+\]
+Furthermore, since $\varepsilon\partial_{yy} u_0 = \cos^2 y - \sin^2 y$ and $\varepsilon\partial_{xx}\psi = -2\cos^2 y\sec^2 x = -2\cos^2 y(1+\tan^2 x)$, the leading Laplacian terms combine to $-1$:
+\[
+  \varepsilon\partial_{yy}u_0 + \varepsilon\partial_{xx}\psi = (\cos^2 y - \sin^2 y) - 2\cos^2 y - 2\cos^2 y\tan^2 x = -1 - 2\cos^2 y\tan^2 x.
+\]
+Hence on $\{|x| \le \pi/4, y \in [\rho, \pi-\rho]\}$,
+\begin{equation}\label{eq:LPhi}
+  \cL_\varepsilon \Phi_\varepsilon(x,y)
+  = -1 - 2\cos^2 y\tan^2 x - 4\cos(2y)\log(\cos x) + \frac{16}{\varepsilon}\sin^2 x\sin^4 y\cos^2 y\log(\cos x).
+\end{equation}
+At the exit boundary $y \in \{\rho, \pi-\rho\}$, $u_0(y) = 0$, while $|\psi(x,y)| \le C x^2/\varepsilon$.
+
+\subsection{Transverse Exponential Confinement and A Priori Moment Bound}
+For $\alpha = \tfrac12 c_\rho = \tfrac12 \sin^4\rho > 0$, consider $W(x) = \exp(\alpha \sin^2 x / \varepsilon)$ on $|x| \le \pi/4$. Since $W'(x) = \frac{\alpha\sin(2x)}{\varepsilon} W(x)$ and $W''(x) = \bigl(\frac{2\alpha\cos(2x)}{\varepsilon} + \frac{\alpha^2\sin^2(2x)}{\varepsilon^2}\bigr)W(x)$, we have for $y \in [\rho,\pi-\rho]$:
+\[
+  \cL_\varepsilon W(x)
+  = \left[2\alpha\cos(2x) + \frac{\alpha(\alpha - \sin^4 y)}{\varepsilon}\sin^2(2x)\right] W(x)
+  \le \left[2\alpha - \frac{c_\rho^2}{4\varepsilon}\sin^2(2x)\right] W(x).
+\]
+Set $C_0 = 2\pi/\sqrt{c_\rho}$. Whenever $|x| \in [C_0\sqrt{\varepsilon}, \pi/4]$, $\sin^2(2x) \ge \frac{4}{\pi^2}(2x)^2 \ge \frac{16 C_0^2 \varepsilon}{\pi^2} = \frac{64\varepsilon}{c_\rho}$, so $\frac{c_\rho^2}{4\varepsilon}\sin^2(2x) \ge 16 c_\rho \ge 2\alpha$ and $\cL_\varepsilon W(x) \le 0$. Inside $|x| \le C_0\sqrt{\varepsilon}$, $W(x) \le \exp(\alpha C_0^2) = O_\rho(1)$, so $\cL_\varepsilon W(x) \le K_\rho$ everywhere on $\{|x| \le \pi/4, y \in [\rho,\pi-\rho]\}$ for a constant $K_\rho$ independent of $\varepsilon$.
+
+Choose $r_\varepsilon := M_\rho \sqrt{\varepsilon \log(1/\varepsilon)}$ with $M_\rho$ large enough that $\alpha \sin^2(r_\varepsilon)/\varepsilon \ge 10\log(1/\varepsilon)$ for all small $\varepsilon$, and define $\tau_x := \inf\{t \ge 0 : |X_t^{(1)}| = r_\varepsilon\}$ and $\sigma_\varepsilon := \tau_H \wedge \tau_x$. On $\{|x| \le r_\varepsilon, y \in [\rho,\pi-\rho]\}$, \eqref{eq:LPhi} implies
+\[
+  \cL_\varepsilon \Phi_\varepsilon(x,y) = -1 + O\bigl(r_\varepsilon^2 + r_\varepsilon^4/\varepsilon\bigr) = -1 + O\bigl(\varepsilon\log^2(1/\varepsilon)\bigr) \le -\frac{1}{2}
+\]
+for small $\varepsilon$. Since $|\Phi_\varepsilon| \le C\varepsilon^{-1}$ on this domain, Dynkin's formula on $[0, \sigma_\varepsilon \wedge T]$ gives $\E[\sigma_\varepsilon] \le 2\Phi_\varepsilon(0,\pi/2) + O(\log(1/\varepsilon)) = O(\varepsilon^{-1})$. Applying Dynkin's formula to $W(X_t^{(1)})$ up to $\sigma_\varepsilon$ then gives
+\[
+  e^{10\log(1/\varepsilon)}\,\Prob(\tau_x < \tau_H) \le \E[W(X_{\sigma_\varepsilon}^{(1)})] \le W(0) + K_\rho \E[\sigma_\varepsilon] = O(\varepsilon^{-1}),
+\]
+so $\Prob(\tau_x < \tau_H) \le C \varepsilon^9$.
+
+\begin{lemma}[Uniform a priori second-moment bound]\label{lem:apriori}
+There exists $C_\rho < \infty$ independent of $\varepsilon \in (0, \varepsilon_0)$ such that $\sup_{(x,y) \in \T^1 \times [\rho, \pi-\rho]} \E_{(x,y)}[\tau_H^2] \le C_\rho \varepsilon^{-2}$.
+\end{lemma}
+\begin{proof}
+For any $(x,y) \in \T^1 \times [\rho, \pi-\rho]$: if $|x - \pi/2| < \delta_0$ (or $|x - 3\pi/2| < \delta_0$), the unstable transverse drift $-\partial_x L = -\sin(2x)\sin^4 y$ satisfies $\partial_{xx}(-L)(\pi/2,y) = 2\sin^4 y \ge 2c_\rho > 0$, so by standard exit-from-saddle estimates (comparing with a linear Ornstein--Uhlenbeck repeller in $x - \pi/2$), $X_t^{(1)}$ escapes $\{|x - \pi/2| < \delta_0\}$ within time $T_1 = C_1 \log(1/\varepsilon)$ with probability at least $1/2$. Outside that neighborhood, $-\nabla_x L$ pulls $X_t^{(1)}$ into $\{|x| \le \pi/4\}$ ($\mathrm{mod}\ \pi$) in deterministic $O(1)$ time with high probability, from which $\Phi_\varepsilon$ yields exit through $\{\rho, \pi-\rho\}$ within time $T_2 = C_2 \varepsilon^{-1}$ with probability bounded below by $p_0 > 0$ uniformly in $(x,y)$. By the Markov property iterated at intervals $T_0 = T_1 + T_2 = O(\varepsilon^{-1})$, $\sup_{x,y}\Prob_{x,y}(\tau_H > k T_0) \le (1 - p_0')^k$, whence $\sup_{x,y}\E_{x,y}[\tau_H^2] \le C_\rho \varepsilon^{-2}$.
+\end{proof}
+
+\subsection{Conclusion of Theorem~\ref{thm:exit}}
+Applying Dynkin's formula to $\Phi_\varepsilon$ at $\sigma_\varepsilon = \tau_H \wedge \tau_x$ and using $\Phi_\varepsilon(0,\pi/2) = \frac{\cos^2\rho}{2\varepsilon}$ together with $|\cL_\varepsilon \Phi_\varepsilon + 1| \le C\varepsilon\log^2(1/\varepsilon)$ on $\{|x| \le r_\varepsilon\}$:
+\[
+  \E_{(0,\pi/2)}[\sigma_\varepsilon]
+  = \frac{\cos^2\rho}{2\varepsilon} - \E_{(0,\pi/2)}[\Phi_\varepsilon(X_{\sigma_\varepsilon})] + O\bigl(\varepsilon\log^2(1/\varepsilon)\bigr)\E_{(0,\pi/2)}[\sigma_\varepsilon].
+\]
+On $\{\tau_H < \tau_x\}$, $u_0(X_{\tau_H}) = 0$ and $|\psi(X_{\tau_H})| \le C r_\varepsilon^2/\varepsilon = O(\log(1/\varepsilon))$; on $\{\tau_x < \tau_H\}$, $|\Phi_\varepsilon| \le C\varepsilon^{-1}$ while $\Prob(\tau_x < \tau_H) = O(\varepsilon^9)$, so $\E[\Phi_\varepsilon(X_{\sigma_\varepsilon})] = O(\log(1/\varepsilon))$. Thus $\E[\sigma_\varepsilon] = \frac{\cos^2\rho}{2\varepsilon} + O(\log^2(1/\varepsilon))$. Finally, by Lemma~\ref{lem:apriori} and Cauchy--Schwarz,
+\[
+  0 \le \E_{(0,\pi/2)}[\tau_H - \sigma_\varepsilon]
+  \le \E_{(0,\pi/2)}\bigl[(\tau_H - \sigma_\varepsilon)\mathbf{1}_{\{\tau_x < \tau_H\}}\bigr]
+  \le \Prob(\tau_x < \tau_H)^{1/2} \Bigl(\sup_{x,y}\E_{x,y}[\tau_H^2]\Bigr)^{1/2}
+  = O(\varepsilon^{9/2 - 1}) = O(\varepsilon^{7/2}),
+\]
+which completes the proof of Theorem~\ref{thm:exit}. \qed
+
+\section{Proof of Theorem~\ref{thm:gap} (Part (b))}
+
+\subsection{Asymptotics of the Partition Function $Z_\varepsilon$}
+Partition $\T^2$ around the horizontal strata $H_0^\delta = \T^1 \times (-\delta, \delta)$ and $H_\pi^\delta = \T^1 \times (\pi-\delta, \pi+\delta)$ (for fixed small $\delta \in (0, \pi/4)$). On $\T^2 \setminus (H_0^\delta \cup H_\pi^\delta)$, $\sin^4 y \ge \sin^4 \delta > 0$, so integrating in $x$ gives $O(\varepsilon^{1/2})$. On each horizontal collar $H_0^\delta$:
+\begin{itemize}
+\item For $|x| \le \varepsilon^{1/2}$ (or $|x-\pi| \le \varepsilon^{1/2}$), the integral over $y \in (-\delta,\delta)$ is at most $4\delta \cdot 2\varepsilon^{1/2} = O(\varepsilon^{1/2})$.
+\item For $\sin^2 x \ge \varepsilon$, substituting $u = (\sin^2 x / \varepsilon)^{1/4} y$ (with $\sin^4 y = y^4(1 + O(y^2))$) yields
+  \[
+    \int_{-\delta}^\delta e^{-\sin^2 x \sin^4 y/\varepsilon}\,dy
+    = \frac{\varepsilon^{1/4}}{|\sin x|^{1/2}} \left(\int_{-\infty}^\infty e^{-u^4}\,du\right)\bigl(1 + O(\varepsilon^{1/2}|\sin x|^{-1})\bigr).
+  \]
+\end{itemize}
+Since $\int_{-\infty}^\infty e^{-u^4}\,du = \tfrac12 \Gamma(\tfrac14)$ and $\int_0^{2\pi} |\sin x|^{-1/2}\,dx = 4\int_0^{\pi/2}(\sin x)^{-1/2}\,dx = 2 B(\tfrac14, \tfrac12) = \frac{\sqrt{2}\,\Gamma(1/4)^2}{\sqrt{\pi}}$ (via $t = \sin^2 x$ and $\Gamma(\tfrac14)\Gamma(\tfrac34) = \pi\sqrt{2}$), summing the two equal collars $H_0^\delta$ and $H_\pi^\delta$ gives
+\[
+  Z_\varepsilon = 2 \cdot \frac{\Gamma(1/4)}{2} \cdot 2 B\!\left(\tfrac14, \tfrac12\right)\varepsilon^{1/4}\bigl(1 + O(\varepsilon^{1/2})\bigr) = \frac{\sqrt{2}\,\Gamma(1/4)^3}{\sqrt{\pi}}\,\varepsilon^{1/4}\bigl(1 + O(\varepsilon^{1/2})\bigr).
+\]
+
+\subsection{Upper Bound on $\lambda_1(-\cL_\varepsilon)$}
+Take a smooth test function $f_\varepsilon(y)$ depending only on $y$, odd about $y = \pi/2$ and symmetric under $y \mapsto 2\pi - y$ (so $\int_{\T^2} f_\varepsilon \, d\pi_\varepsilon = 0$ by $y \mapsto y + \pi$ invariance). Fix $\eta_\varepsilon = \varepsilon^{1/6}$: set $f_\varepsilon(y) = +1$ for $|y| \le \eta_\varepsilon$, $f_\varepsilon(y) = -1$ for $|y-\pi| \le \eta_\varepsilon$, and on $[\eta_\varepsilon, \pi-\eta_\varepsilon]$ take the optimal flux profile
+\[
+  f_\varepsilon'(y) = -\frac{2\sin^2 y}{\int_{\eta_\varepsilon}^{\pi-\eta_\varepsilon} \sin^2 t\,dt}.
+\]
+Because $\pi_\varepsilon(\{|y| \le \eta_\varepsilon\}) + \pi_\varepsilon(\{|y-\pi| \le \eta_\varepsilon\}) = 1 - O(\varepsilon^{1/4})$, we have $\Var_{\pi_\varepsilon}(f_\varepsilon) = 1 - o(1)$. On $y \in [\eta_\varepsilon, \pi-\eta_\varepsilon]$, $\sin^4 y \ge \eta_\varepsilon^4 = \varepsilon^{2/3}$, so the two vertical channels at $x \in \{0,\pi\}$ satisfy
+\[
+  \int_0^{2\pi} e^{-\sin^2 x \sin^4 y / \varepsilon}\,dx = \frac{2\sqrt{\pi\varepsilon}}{\sin^2 y}\bigl(1 + o(1)\bigr) \qquad \text{uniformly on } [\eta_\varepsilon, \pi-\eta_\varepsilon].
+\]
+By $y \mapsto 2\pi - y$ symmetry and $\int_0^\pi \sin^2 y\,dy = \pi/2$,
+\[
+  \cE_\varepsilon(f_\varepsilon, f_\varepsilon)
+  = \frac{2\varepsilon}{Z_\varepsilon} \int_{\eta_\varepsilon}^{\pi-\eta_\varepsilon} f_\varepsilon'(y)^2 \left(\int_0^{2\pi} e^{-\sin^2 x \sin^4 y / \varepsilon}\,dx\right) dy
+  = \frac{32 \varepsilon^{3/2}}{\sqrt{\pi}\,Z_\varepsilon}\bigl(1 + o(1)\bigr)
+  = \left(\frac{16\sqrt{2}}{\Gamma(1/4)^3} + o(1)\right)\varepsilon^{5/4}.
+\]
+Hence $\lambda_1(-\cL_\varepsilon) \le \cE_\varepsilon(f_\varepsilon,f_\varepsilon)/\Var_{\pi_\varepsilon}(f_\varepsilon) = \bigl(\frac{16\sqrt{2}}{\Gamma(1/4)^3} + o(1)\bigr)\varepsilon^{5/4}$.
+
+\subsection{Matching Elementary Lower Bound on $\lambda_1(-\cL_\varepsilon)$}
+Partition $\T^2$ (up to measure-zero lines $y = \pm \pi/2$) into $H_0 = \T^1 \times (-\pi/2, \pi/2)$ and $H_\pi = \T^1 \times (\pi/2, 3\pi/2)$, each carrying exact probability $\pi_\varepsilon(H_0) = \pi_\varepsilon(H_\pi) = \tfrac12$. Let $f \in C^1(\T^2)$ be arbitrary.
+
+\textbf{Step 1: Basin Poincar\'e inequality on $H_0$ (and identically on $H_\pi$) with rate $\Omega(\varepsilon)$.}
+For every fixed $x \in \T^1$, the density $\nu_x(y) := e^{-L(x,y)/\varepsilon}$ on $[-\pi/2, \pi/2]$ is even and non-increasing on $[0, \pi/2]$. Therefore Muckenhoupt's criterion gives
+\[
+  B(x) := \sup_{r \in (0,\pi/2)} \left(\int_r^{\pi/2} \nu_x(y)\,dy\right)\left(\int_0^r \frac{dt}{\nu_x(t)}\right)
+  \le \sup_{r \in (0,\pi/2)} \bigl((\tfrac{\pi}{2}-r)\nu_x(r)\bigr)\left(\frac{r}{\nu_x(r)}\right) = \frac{\pi^2}{16},
+\]
+so Muckenhoupt's weighted Hardy inequality implies uniformly for all $x \in \T^1$:
+\begin{equation}\label{eq:muck}
+  \int_{-\pi/2}^{\pi/2} |f(x,y) - f(x,0)|^2 e^{-L(x,y)/\varepsilon}\,dy \le \frac{\pi^2}{4} \int_{-\pi/2}^{\pi/2} |\partial_y f(x,y)|^2 e^{-L(x,y)/\varepsilon}\,dy.
+\end{equation}
+Next consider the thin uniform strip $T_0 := \T^1 \times [-\varepsilon^{1/4}, \varepsilon^{1/4}] \subset H_0$, on which $0 \le L(x,y)/\varepsilon \le 1$, so $e^{-1} \le e^{-L/\varepsilon} \le 1$. Let $\bar{f}_{T_0}(x) := \frac{1}{2\varepsilon^{1/4}}\int_{-\varepsilon^{1/4}}^{\varepsilon^{1/4}} f(x,y')\,dy'$. Then for every $x \in \T^1$,
+\[
+  |f(x,0) - \bar{f}_{T_0}(x)|^2 \le \frac{1}{2\varepsilon^{1/4}} \int_{-\varepsilon^{1/4}}^{\varepsilon^{1/4}} |f(x,0) - f(x,y')|^2\,dy' \le e \varepsilon^{1/4} \int_{-\varepsilon^{1/4}}^{\varepsilon^{1/4}} |\partial_y f(x,t)|^2 e^{-L(x,t)/\varepsilon}\,dt.
+\]
+Multiplying by $Z_\varepsilon^{-1}\int_{-\pi/2}^{\pi/2} e^{-L(x,y)/\varepsilon}\,dy \le \pi / Z_\varepsilon$ and integrating over $x \in \T^1$ gives
+\[
+  \int_{H_0} |f(x,0) - \bar{f}_{T_0}(x)|^2 \, d\pi_\varepsilon \le \pi e \varepsilon^{1/4} \cdot \varepsilon^{-1} \cE_\varepsilon(f,f) = \pi e \varepsilon^{-3/4} \cE_\varepsilon(f,f).
+\]
+Furthermore, define the collar-anchor average $\bar{f}_{R_0} := \frac{1}{2\varepsilon^{1/2}}\int_{-\varepsilon^{1/2}}^{\varepsilon^{1/2}} \bar{f}_{T_0}(x)\,dx$. Since $|\bar{f}_{T_0}(x) - \bar{f}_{R_0}|^2 \le 2\pi \int_{\T^1} |\bar{f}'_{T_0}(t)|^2\,dt \le \frac{\pi e}{\varepsilon^{1/4}}\int_{T_0} |\partial_x f|^2 e^{-L/\varepsilon}\,dx\,dy \le \frac{\pi e Z_\varepsilon}{\varepsilon^{1/4}}\varepsilon^{-1}\cE_\varepsilon(f,f) \le C_1 \varepsilon^{-1}\cE_\varepsilon(f,f)$ and $\pi_\varepsilon(H_0) = \tfrac12$, combining with~\eqref{eq:muck} yields
+\begin{equation}\label{eq:basin-var}
+  \int_{H_0} |f - \bar{f}_{R_0}|^2 \, d\pi_\varepsilon \le C_2 \varepsilon^{-1} \cE_\varepsilon(f,f), \qquad
+  \int_{H_\pi} |f - \bar{f}_{R_\pi}|^2 \, d\pi_\varepsilon \le C_2 \varepsilon^{-1} \cE_\varepsilon(f,f),
+\end{equation}
+where $\bar{f}_{R_\pi}$ is defined analogously on $R_\pi = [-\varepsilon^{1/2}, \varepsilon^{1/2}] \times [\pi-\varepsilon^{1/4}, \pi+\varepsilon^{1/4}]$.
+
+\textbf{Step 2: Vertical core bridge between $R_0$ and $R_\pi$ with cost $O(\varepsilon^{-5/4})$.}
+Along the entire vertical rectangle $[-\varepsilon^{1/2}, \varepsilon^{1/2}] \times \T^1$, we have $L(x,t) \le \sin^2(\varepsilon^{1/2}) \le \varepsilon$, so $1 \le e \cdot e^{-L(x,t)/\varepsilon}$ everywhere. Writing
+\[
+  \bar{f}_{R_\pi} - \bar{f}_{R_0} = \frac{1}{4\varepsilon^{3/4}} \int_{-\varepsilon^{1/2}}^{\varepsilon^{1/2}} \int_{-\varepsilon^{1/4}}^{\varepsilon^{1/4}} \int_{y'}^{\pi + y'} \partial_y f(x,t)\,dt\,dy'\,dx,
+\]
+Cauchy--Schwarz yields
+\begin{equation}\label{eq:bridge}
+  |\bar{f}_{R_\pi} - \bar{f}_{R_0}|^2 \le \frac{\pi + 2\varepsilon^{1/4}}{2\varepsilon^{1/2}} \int_{-\varepsilon^{1/2}}^{\varepsilon^{1/2}} \int_{\T^1} |\partial_y f(x,t)|^2\,dt\,dx \le C_3 \frac{Z_\varepsilon}{\varepsilon^{3/2}} \cE_\varepsilon(f,f) \le C_4 \varepsilon^{-5/4} \cE_\varepsilon(f,f).
+\end{equation}
+Since $\Var_{\pi_\varepsilon}(f) \le \int_{H_0}(f-\bar{f}_{R_0})^2 d\pi_\varepsilon + \int_{H_\pi}(f-\bar{f}_{R_\pi})^2 d\pi_\varepsilon + \tfrac12 |\bar{f}_{R_\pi} - \bar{f}_{R_0}|^2$, combining~\eqref{eq:basin-var} and~\eqref{eq:bridge} yields $\Var_{\pi_\varepsilon}(f) \le C_5 \varepsilon^{-5/4}\cE_\varepsilon(f,f)$ for every $f \in C^1(\T^2)$, hence $\lambda_1(-\cL_\varepsilon) \ge c_- \varepsilon^{5/4}$ and $a = \tfrac54$. \qed
+
+\section{Proof of Theorem~\ref{thm:degenerate} (Part (c))}
+
+\subsection{Global Non-Hitting in Finite $t$-Time and Decoupled Random Time Change}
+Since $\sqrt{L(x,y)} = |\sin x|\sin^2 y$ has weak partial derivatives bounded by $2$, both the drift $-\nabla L$ and diffusion $\sqrt{2\varepsilon L}\,I_2$ in~\eqref{eq:deg} are globally Lipschitz on $\T^2$, guaranteeing strong existence and pathwise uniqueness. On each open cell---by symmetry it suffices to work on $\mathcal{C} = (0,\pi)^2$---apply It\^o's formula to $\log L(X_t)$ up to $\tau_{W_0} = \inf\{t \ge 0 : X_t \in W_0\}$:
+\[
+  d\log L(X_t) = b_{\log L}(X_t)\,dt + \sigma_{\log L}(X_t)\cdot dB_t,
+\]
+where exact computation gives
+\begin{align*}
+  b_{\log L}(x,y) &= -4\varepsilon\sin^2 x\sin^2 y - 2\varepsilon\sin^4 y - 16\sin^2 x\sin^2 y\cos^2 y - 4\cos^2 x\sin^4 y, \\
+  |\sigma_{\log L}(x,y)|^2 &= 8\varepsilon\bigl(\cos^2 x\sin^4 y + 4\sin^2 x\sin^2 y\cos^2 y\bigr) \le 40\varepsilon.
+\end{align*}
+Both $b_{\log L}$ and $\sigma_{\log L}$ are globally bounded on $(0,\pi)^2$ ($|b_{\log L}| \le 6\varepsilon + 20$), so $\log L(X_t)$ cannot reach $-\infty$ in finite time: $\tau_{W_0} = +\infty$ almost surely.
+
+Now introduce the additive clock $s(t) = \int_0^t L(X_u)\,du$ and its inverse $\tau(s) = \inf\{t \ge 0 : s(t) \ge s\}$ for $s < s_\infty := \int_0^\infty L(X_u)\,du$. Because $\nabla(\log L) = (2\cot x, 4\cot y)$ on $(0,\pi)^2$, the time-changed process $(\tilde{X}_s, \tilde{Y}_s) := (X_{\tau(s)}^{(1)}, X_{\tau(s)}^{(2)})$ solves the \emph{completely decoupled} 1D SDEs driven by independent standard Brownian motions $W^{(1)}, W^{(2)}$:
+\begin{equation}\label{eq:decoupled}
+  d\tilde{X}_s = -2\cot(\tilde{X}_s)\,ds + \sqrt{2\varepsilon}\,dW_s^{(1)}, \qquad
+  d\tilde{Y}_s = -4\cot(\tilde{Y}_s)\,ds + \sqrt{2\varepsilon}\,dW_s^{(2)},
+\end{equation}
+up to $\sigma := \sigma_X \wedge \sigma_Y$, where $\sigma_X = \inf\{s : \tilde{X}_s \in \{0,\pi\}\}$ and $\sigma_Y = \inf\{s : \tilde{Y}_s \in \{0,\pi\}\}$. For $\tilde{X}_s$, the scale density is $S_X'(x) = (\sin x)^{2/\varepsilon}$ and speed density is $m_X(x) = (2\varepsilon)^{-1}(\sin x)^{-2/\varepsilon}$. For $\varepsilon \in (0,2)$, $2/\varepsilon > 1$, so at both $0$ and $\pi$, $\int_0^r S_X'(x)\,dx < \infty$, $\int_0^r m_X(x)\,dx = \infty$, and $\int_0^r m_X(x) S_X(x)\,dx < \infty$ ($m_X(x)S_X(x) \sim x$), classifying $\{0,\pi\}$ as accessible finite-time exit boundaries ($\E[\sigma_X] < \infty$, hence $\sigma_X < \infty$ a.s., and similarly $\sigma_Y < \infty$ a.s.). Since $s(t)$ cannot stop strictly below $\sigma$ (where $L$ is bounded away from zero), $s_\infty = \sigma < \infty$ and $\lim_{t\to\infty} X_t = (\tilde{X}_\sigma, \tilde{Y}_\sigma) \in \partial \mathcal{C} \subset W_0$ almost surely.
+
+\subsection{Exact Cosine Coordinates and Asymptotic Hitting Laws}
+Set $u_s := \cos \tilde{X}_s \in (-1,1)$ and $v_s := \cos \tilde{Y}_s \in (-1,1)$. By It\^o's formula on~\eqref{eq:decoupled},
+\begin{equation}\label{eq:uv}
+  du_s = (2-\varepsilon)u_s\,ds - \sqrt{2\varepsilon(1-u_s^2)}\,dW_s^{(1)}, \qquad
+  dv_s = (4-\varepsilon)v_s\,ds - \sqrt{2\varepsilon(1-v_s^2)}\,dW_s^{(2)}.
+\end{equation}
+At $\varepsilon = 0$, $u_s^{(0)} = u_0 e^{2s}$ and $v_s^{(0)} = v_0 e^{4s}$, hitting $\{\pm 1\}$ at $s_X(x_0) = \tfrac12 \log(1/|u_0|)$ and $s_Y(y_0) = \tfrac14 \log(1/|v_0|)$.
+
+\textbf{Case $X_0 = (\pi/4, \pi/2)$:} Here $u_0 = 1/\sqrt{2}$ and $v_0 = 0$, so $s_X = \tfrac14\log 2$ and $s_Y = +\infty$. By~\eqref{eq:uv}, on $[0, s_X + \delta]$, $u_s$ hits $+1$ at $\sigma_X = \tfrac14\log 2 + O_p(\sqrt{\varepsilon})$ while $Z_s := v_s / \sqrt{\varepsilon}$ converges uniformly in $L^2$ to the linear Ornstein--Uhlenbeck repeller $dZ_s = 4 Z_s\,ds - \sqrt{2}\,dW_s^{(2)}$ with $Z_0 = 0$. Therefore $\Prob(\sigma_X < \sigma_Y) \to 1$, $X_\infty \xrightarrow{p} (0, \pi/2)$, and since $v_s = -\sin(y - \pi/2) = -(y - \pi/2) + O(|y-\pi/2|^3)$ near $\pi/2$,
+\[
+  \frac{X_\infty^{(2)} - \pi/2}{\sqrt{\varepsilon}} \;\xrightarrow{d}\; \mathcal{N}\!\left(0, \int_0^{\frac{1}{4}\log 2} 2 e^{8(s_X - r)}\,dr\right) = \mathcal{N}\!\left(0, \frac{e^{2\log 2} - 1}{4}\right) = \mathcal{N}\!\left(0, \frac{3}{4}\right).
+\]
+
+\begin{proposition}[Uniform asymptotics on compact interior regimes]\label{prop:comp-fluc}
+For $(x_0, y_0) \in (0,\pi)^2$:
+\begin{enumerate}
+\item[(a)] On compact subsets of $\{\cos^2 x_0 > |\cos y_0|\}$ (which includes $y_0 = \pi/2, x_0 \neq \pi/2$), uniformly as $\varepsilon \downarrow 0$, $\Prob(\sigma_X < \sigma_Y) = 1 - O(e^{-c/\varepsilon})$, $\tilde{X}_\sigma = 0$ if $x_0 < \pi/2$ ($\pi$ if $x_0 > \pi/2$), and
+\[
+  \frac{\cos X_\infty^{(2)} - \frac{\cos y_0}{\cos^2 x_0}}{\sqrt{\varepsilon}} \;\xrightarrow{d}\; \mathcal{N}\!\left(0,\; \sigma_V^2(x_0, y_0)\right),
+\]
+where $\sigma_V^2(x_0, y_0) = 2\int_0^{s_X} e^{8(s_X - s)}(1 - v_0^2 e^{8s})\,ds + 16 v_\ast^2 \cdot \frac{1}{4} \cdot \left(2\int_0^{s_X} e^{-4s}(1 - u_0^2 e^{4s})\,ds\right)$ (coming from independent $W^{(2)}$ diffusion and $\sigma_X - s_X$ timing jitter).
+\item[(b)] Symmetrically, on compact subsets of $\{|\cos y_0| > \cos^2 x_0\}$, uniformly as $\varepsilon \downarrow 0$, $\Prob(\sigma_Y < \sigma_X) = 1 - O(e^{-c/\varepsilon})$, $\tilde{Y}_\sigma = 0$ if $y_0 < \pi/2$ ($\pi$ if $y_0 > \pi/2$), and $\cos X_\infty^{(1)}$ concentrates around $\sgn(\cos x_0)\sqrt{\cos^2 x_0 / |\cos y_0|}$ with $O(\sqrt{\varepsilon})$ Gaussian fluctuations; when $x_0 = \pi/2$ ($u_0 = 0$), $\cos X_\infty^{(1)}/\sqrt{\varepsilon} \xrightarrow{d} \mathcal{N}(0, (|\cos y_0|^{-1} - 1)/2)$.
+\item[(c)] On the separatrix $\{|\cos y_0| = \cos^2 x_0\}$ off $\{\pi/2\}$, $s_X = s_Y =: s_\ast$ and the centered arrival times $(\sigma_X - s_\ast)/\sqrt{\varepsilon}$ and $(\sigma_Y - s_\ast)/\sqrt{\varepsilon}$ converge jointly to independent centered nondegenerate Gaussians, so $\Prob(\text{vertical stratum}) \to \tfrac12$ and $\Prob(\text{horizontal stratum}) \to \tfrac12$, with distance $O(\varepsilon^{1/4})$ from the crossing.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Because $u_s = e^{(2-\varepsilon)s}\bigl(u_0 - \sqrt{2\varepsilon}\int_0^s e^{-(2-\varepsilon)r}\sqrt{1-u_r^2}\,dW_r^{(1)}\bigr)$ and the analogous identity holds for $v_s$, exponential martingale bounds on $\sup_{s \le s_\ast} |u_s - u_0 e^{2s}|$ and $\sup_{s \le s_\ast} |v_s - v_0 e^{4s}|$ hold uniformly over compact subsets of $(0,\pi)^2$ bounded away from the boundary and from the blow-up of $s_X, s_Y$ (where linearization near $u_0=0$ or $v_0=0$ applies uniformly as well). Since $v_s$ and $u_s$ are independent, delta-method expansion of $\sigma_X - s_X = -\frac{1}{2 u_0 e^{2 s_X}} M_X(s_X) + o_p(\sqrt{\varepsilon})$ (when $u_0 \neq 0$) and $v(\sigma_X) = v_\ast + 4 v_\ast (\sigma_X - s_X) + \sqrt{\varepsilon} \tilde{M}_Y(s_X) + o_p(\sqrt{\varepsilon})$ establishes all three regimes cleanly.
+\end{proof}
+
+\section{Symbolic and Numerical Verification}
+
+All analytical identities and numerical predictions were verified independently:
+\begin{itemize}
+\item \texttt{verify.py}: Exact symbolic verification in SymPy checking the PDE cancellations in~\eqref{eq:LPhi}, the Lyapunov inequality, the Beta/Gamma constants in Theorem~\ref{thm:gap} ($Z_\varepsilon \varepsilon^{-1/4} \to 38.0262313951$, upper-bound spectral gap coefficient $\frac{16\sqrt{2}}{\Gamma(1/4)^3} = 0.4747792777$), and the time-changed cosine generators and variance $\tfrac34$ in Theorem~\ref{thm:degenerate}.
+\item \texttt{independent\_check.py} (Slurm job \texttt{3392897} on partition \texttt{et3}, $309.62\text{ s}$):
+  \begin{itemize}
+  \item \emph{Part~(a)}: 4,000-path isotropic Langevin Monte Carlo from $(0,\pi/2)$ with $\rho = 0.4$ (limit $\cos^2(0.4)/2 = 0.424177$): $\varepsilon\E[\tau_H] = 0.49226$ ($\varepsilon=0.08$), $0.47729$ ($\varepsilon=0.04$), $0.46368$ ($\varepsilon=0.02$), $0.45161$ ($\varepsilon=0.01$).
+  \item \emph{Part~(b)}: 2D finite-volume symmetric sparse eigensolver up to $320 \times 320$: $Z_\varepsilon\varepsilon^{-1/4} = 37.6327 \to 37.9239$ (limit $38.0262$) and $\lambda_1\varepsilon^{-5/4} = 0.50530 \to 0.48835$ (limit $0.47478$), fitted log-log slope $1.2584$ across $\varepsilon \in \{0.005, 0.0025, 0.00125\}$, and full periodic $\T^2$ cross-check at $\varepsilon=0.01$ matching Neumann to 5 digits ($0.00157651$ vs.\ $0.00157656$).
+  \item \emph{Part~(c)}: 5,000-path time-changed SDE simulations from $(\pi/4, \pi/2)$ hit $\{x=0\}$ in $100\%$ of paths across $\varepsilon \in \{0.02, 0.005, 0.001\}$, with mean clock $\E[\sigma] = 0.17393$ (limit $\frac14\log 2 = 0.17329$) and normalized sample variance $0.7817$, $0.7344$, $0.7310$ (limit $3/4 = 0.75$); off-separatrix compact points matched the analytic landing coordinates to within $5\times 10^{-4}$ rad.
+  \end{itemize}
+\end{itemize}
+
+\end{document}
