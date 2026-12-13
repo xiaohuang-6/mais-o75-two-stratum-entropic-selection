@@ -1,5 +1,7 @@
 # Complete Proof — MAIS-O75 (Two-Stratum Entropic Selection)
 
+**Author:** Xiao Huang (Department of Chemistry, Duke University) · ORCID: [0000-0002-8680-7029](https://orcid.org/0000-0002-8680-7029) · Contact: `xiao.huang@duke.edu`, `sean.huangxiao@gmail.com`
+
 For the full formatted mathematical manuscript, see [proof.pdf](./proof.pdf) ([proof.tex](./proof.tex)).
 
 ## 1. Setting

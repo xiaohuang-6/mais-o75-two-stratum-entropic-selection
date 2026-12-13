@@ -1,5 +1,7 @@
 # Entropic Selection Between Two Flat Strata on the Torus (MAIS-O75)
 
+**Author:** Xiao Huang (Department of Chemistry, Duke University) · ORCID: [0000-0002-8680-7029](https://orcid.org/0000-0002-8680-7029) · Contact: `xiao.huang@duke.edu`, `sean.huangxiao@gmail.com`
+
 Complete analytical proof and reproducible symbolic/numerical verification for **Open Problem [MAIS-O75](https://github.com/Math-for-AI-Safety/MAIS/blob/main/open-problems/MAIS-O75.md)** ([MAIS-A7](https://github.com/Math-for-AI-Safety/MAIS/tree/main/agendas/A7), Problem 3.6):
 
 ```math
