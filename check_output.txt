@@ -2,37 +2,67 @@
 
 ## 1. Symbolic Verification (`python3 -I -B verify.py`)
 ```
-[PASS] Part (a): Exact PDE cancellation, boundary identities, and Lyapunov formula verified.
-[PASS] Part (b): Z_coef = 38.0262313951, lam1_upper_coef = 0.4747792777.
-[PASS] Part (c): Log-separability, cos-coordinate generators, and OU variance 3/4 verified.
+[PASS] Part (a): Corrector cancellation, Lyapunov barrier, and Kumar barrier g(y) verified.
+[PASS] Part (b): Z_coef = 38.0262313951, sub_rel_coef = -0.0772214864, lam1_upper_coef = 0.4747792777.
+[PASS] Part (c): Log-separability, scale density, sigma_V^2(0.5,0.2)=5.371929, sigma_H^2(0.2,0.5)=0.480343, and separatrix/corner laws verified.
 ALL MAIS-O75 SYMBOLIC CHECKS PASSED.
 ```
 
-## 2. Independent Numerical Verification (`independent_check.py`, Slurm `et3` job `3392897`)
-Total runtime on `et3`: `309.62 s` (full machine-readable JSON in `independent_check.json`).
+## 2. Independent Numerical Verification (`independent_check.py`, Slurm job `3401013` on `et3_medmem` / `et019`, 20 CPUs)
+Total runtime: `141.03 s` (full machine-readable JSON in `independent_check.json`).
 
 ### Part (a): Isotropic Langevin Exit Time from `(0, pi/2)` ($\rho = 0.4$)
 Predicted asymptotic: $\varepsilon \mathbb{E}[\tau_H] \to \tfrac{1}{2}\cos^2(0.4) = 0.424177$.
-- $\varepsilon = 0.08$ (`4,000` paths, `0` unfinished): `mean_tau = 6.1532`, `eps * mean_tau = 0.49226 ± 0.00568`
-- $\varepsilon = 0.04$ (`4,000` paths, `0` unfinished): `mean_tau = 11.9322`, `eps * mean_tau = 0.47729 ± 0.00557`
-- $\varepsilon = 0.02$ (`4,000` paths, `0` unfinished): `mean_tau = 23.1840`, `eps * mean_tau = 0.46368 ± 0.00541`
-- $\varepsilon = 0.01$ (`4,000` paths, `0` unfinished): `mean_tau = 45.1615`, `eps * mean_tau = 0.45161 ± 0.00529`
+- $\varepsilon = 0.08$ (`4,000` paths, `0` unfinished): `mean_tau = 6.1774`, `eps * mean_tau = 0.49419 ± 0.00578`
+- $\varepsilon = 0.04$ (`4,000` paths, `0` unfinished): `mean_tau = 12.1428`, `eps * mean_tau = 0.48571 ± 0.00567`
+- $\varepsilon = 0.02$ (`4,000` paths, `0` unfinished): `mean_tau = 23.1792`, `eps * mean_tau = 0.46358 ± 0.00541`
+- $\varepsilon = 0.01$ (`4,000` paths, `0` unfinished): `mean_tau = 44.8891`, `eps * mean_tau = 0.44889 ± 0.00523`
 
-### Part (b): Gibbs Partition Function and Spectral Gap ($\mathbb{T}^2$ Generator)
-Exact asymptotics: $Z_\varepsilon \varepsilon^{-1/4} \to 38.026231$, upper bound $\lambda_1(-\mathcal{L}_\varepsilon)\varepsilon^{-5/4} \le 0.474779 + o(1)$.
-- `eps = 0.02` (`160x160`): `Z * eps^(-1/4) = 37.6327`, `lam1 * eps^(-5/4) = 0.50530`
-- `eps = 0.01` (`200x200`): `Z * eps^(-1/4) = 37.7437`, `lam1 * eps^(-5/4) = 0.49855` (full periodic `T^2` check: `lam1 = 0.00157651` vs Neumann `0.00157656`)
-- `eps = 0.005` (`240x240`): `Z * eps^(-1/4) = 37.8243`, `lam1 * eps^(-5/4) = 0.49407`
-- `eps = 0.0025` (`280x280`): `Z * eps^(-1/4) = 37.8823`, `lam1 * eps^(-5/4) = 0.49084`
-- `eps = 0.00125` (`320x320`): `Z * eps^(-1/4) = 37.9239`, `lam1 * eps^(-5/4) = 0.48835`
-- Fitted log-log slope (last 3 points): `1.258397` (exact exponent `a = 5/4 = 1.25`).
+### Part (b): Gibbs Partition Function Quadrature and Spectral Gap ($\mathbb{T}^2$ Generator)
+Exact Mellin–Barnes asymptotics: $Z_\varepsilon \varepsilon^{-1/4} \to 38.026231$, subleading ratio $(Z_\varepsilon / (C_0 \varepsilon^{1/4}) - 1)/\sqrt{\varepsilon} \to -\frac{4\sqrt{2}\pi^3}{\Gamma(1/4)^6} = -0.0772214864$, upper bound $\lambda_1(-\mathcal{L}_\varepsilon)\varepsilon^{-5/4} \le 0.474779 + o(1)$.
+- High-precision quadrature for $(Z_\varepsilon / (C_0 \varepsilon^{1/4}) - 1)/\sqrt{\varepsilon}$:
+  - `eps = 1e-3`: `-0.07625437` (`Z = 6.745820410659`)
+  - `eps = 1e-4`: `-0.07691114` (`Z = 3.799698498772`)
+  - `eps = 1e-5`: `-0.07712288` (`Z = 2.137850620793`)
+  - `eps = 1e-6`: `-0.07719026` (`Z = 1.202402199509`)
+  - `eps = 1e-7`: `-0.07721161` (`Z = 0.676196132598`)
+  - `eps = 1e-8`: `-0.07721836` (`Z = 0.380259377627`)
+- 2D sparse finite-volume eigensolver ladder:
+  - `eps = 0.02` (`160x160`): `Z * eps^(-1/4) = 37.6327`, `lam1 * eps^(-5/4) = 0.50530`
+  - `eps = 0.01` (`200x200`): `Z * eps^(-1/4) = 37.7437`, `lam1 * eps^(-5/4) = 0.49855` (full periodic `T^2` check: `lam1 = 0.00157651` vs Neumann `0.00157656`)
+  - `eps = 0.005` (`240x240`): `Z * eps^(-1/4) = 37.8243`, `lam1 * eps^(-5/4) = 0.49407`
+  - `eps = 0.0025` (`280x280`): `Z * eps^(-1/4) = 37.8823`, `lam1 * eps^(-5/4) = 0.49084`
+  - `eps = 0.00125` (`320x320`): `Z * eps^(-1/4) = 37.9239`, `lam1 * eps^(-5/4) = 0.48835`
+  - Fitted log-log slope (last 3 points): `1.258397` (exact exponent `a = 5/4 = 1.25`).
 
 ### Part (c): Degenerate Noise Hitting Distribution
 From `X_0 = (pi/4, pi/2)` (`5,000` paths each):
 - `eps = 0.02`: `frac_hit_x0 = 1.0`, `mean_sigma = 0.17620` (pred `0.17329`), `sample_var_Z = 0.7817` (pred `0.75`)
 - `eps = 0.005`: `frac_hit_x0 = 1.0`, `mean_sigma = 0.17405` (pred `0.17329`), `sample_var_Z = 0.7344` (pred `0.75`)
 - `eps = 0.001`: `frac_hit_x0 = 1.0`, `mean_sigma = 0.17393` (pred `0.17329`), `sample_var_Z = 0.7310` (pred `0.75`)
-Compact test points:
+
+Off-separatrix compact points (`eps = 0.002`, `2,000` paths each):
 - `(0.4, 1.1)` (`vertical_regime`): `frac_vertical_hit = 1.0`, `mean_landing_coord = 1.00618` (pred `1.00667`)
 - `(1.1, 0.4)` (`horizontal_regime`): `frac_horizontal_hit = 1.0`, `mean_landing_coord = 1.07809` (pred `1.07852`)
 - `(2.6, 1.8)` (`vertical_right_cell`): `frac_vertical_hit = 1.0`, `mean_landing_coord = 1.88576` (pred `1.88539`)
+
+40,000–50,000-path parallel cosine-SDE Monte Carlo at `eps = 1e-5` (`ds = 2.5e-4`, `0` unfinished paths throughout):
+- **(i) Interior regimes (`50,000` paths each):**
+  - Vertical `(u_0 = 0.5, v_0 = 0.2)`: `frac_vertical = 1.0`, `mean_v_end = 0.800019` (pred `0.800000`), `sample_var_normalized = 5.39547` (pred repaired $\sigma_V^2 = 5.37193$)
+  - Horizontal `(u_0 = 0.2, v_0 = 0.5)`: `frac_horizontal = 1.0`, `mean_u_end = 0.282850` (pred `0.282843`), `sample_var_normalized = 0.47832` (pred $\sigma_H^2 = 0.48034$)
+- **(ii) Separatrix crossover curve (`v_0 = 0.25`, `u_0 = sqrt(0.25 + c*sqrt(eps))`, `40,000` paths each):**
+  - `c = -2.0`: `emp_prob_vertical = 0.00065` (pred `0.000708`, diff `0.000058`)
+  - `c = -1.0`: `emp_prob_vertical = 0.05685` (pred `0.055285`, diff `0.001565`)
+  - `c = 0.0`: `emp_prob_vertical = 0.499775` (pred `0.500000`, diff `0.000225`); crossing-distance second moments: $\mathbb{E}[\Delta y^2 \mathbf{1}_V]/\sqrt{\varepsilon} = 2.00632$ (pred `2.00017`), $\mathbb{E}[\Delta x^2 \mathbf{1}_H]/\sqrt{\varepsilon} = 0.99828$ (pred `1.00009`)
+  - `c = +1.0`: `emp_prob_vertical = 0.94285` (pred `0.944715`, diff `0.001865`)
+  - `c = +2.0`: `emp_prob_vertical = 0.99935` (pred `0.999292`, diff `0.000058`)
+- **(iii) Parabolic corner (`u_0 = alpha * eps^{1/4}`, `v_0 = beta * eps^{1/2}`, `40,000` paths each):**
+  - `(alpha, beta) = (0.5, 0.25)` (`beta = alpha^2`): `emp = 0.339675` (pred `0.341345`)
+  - `(alpha, beta) = (0.7, 0.49)` (`beta = alpha^2`): `emp = 0.473900` (pred `0.475002`)
+  - `(alpha, beta) = (1.0, 1.0)` (`beta = alpha^2`): `emp = 0.503225` (pred `0.499968`)
+  - `(alpha, beta) = (0.8, 0.0)`: `emp = 0.798825` (pred `0.799455`)
+  - `(alpha, beta) = (0.6, 0.6)`: `emp = 0.291300` (pred `0.288185`)
+- **(iv) Unstable equilibrium `(pi/2, pi/2)` (`40,000` paths each across `eps in {1e-3, 1e-4, 1e-5}`):**
+  - `eps = 1e-3`: `P(vert) = 0.025225` (leading `0.025231`), `P(H_0) = 0.48955`, `P(H_pi) = 0.485225`, `E[sigma_Y] = 1.17502` (`ratio = 0.17010`), `KS = 0.01391` (`p = 5.49e-7`)
+  - `eps = 1e-4`: `P(vert) = 0.008325` (leading `0.007979`), `P(H_0) = 0.496175`, `P(H_pi) = 0.49550`, `E[sigma_Y] = 1.47649` (`ratio = 0.16031`), `KS = 0.00543` (`p = 0.1911`)
+  - `eps = 1e-5`: `P(vert) = 0.002300` (leading `0.002523`), `P(H_0) = 0.493475`, `P(H_pi) = 0.504225`, `E[sigma_Y] = 1.76838` (`ratio = 0.15360`), `KS = 0.00476` (`p = 0.3262`)

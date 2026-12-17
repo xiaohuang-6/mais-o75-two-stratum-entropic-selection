@@ -1,4 +1,4 @@
-[PASS] Part (a): Exact PDE cancellation, boundary identities, and Lyapunov formula verified.
-[PASS] Part (b): Z_coef = 38.0262313951, lam1_upper_coef = 0.4747792777.
-[PASS] Part (c): Log-separability, cos-coordinate generators, and OU variance 3/4 verified.
+[PASS] Part (a): Corrector cancellation, Lyapunov barrier, and Kumar barrier g(y) verified.
+[PASS] Part (b): Z_coef = 38.0262313951, sub_rel_coef = -0.0772214864, lam1_upper_coef = 0.4747792777.
+[PASS] Part (c): Log-separability, scale density, sigma_V^2(0.5,0.2)=5.371929, sigma_H^2(0.2,0.5)=0.480343, and separatrix/corner laws verified.
 ALL MAIS-O75 SYMBOLIC CHECKS PASSED.

@@ -22,23 +22,25 @@
 \newcommand{\Var}{\operatorname{Var}}
 \newcommand{\dist}{\operatorname{dist}}
 \newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\clip}{\operatorname{clip}}
 \newcommand{\cL}{\mathcal{L}}
 \newcommand{\cE}{\mathcal{E}}
+\newcommand{\cG}{\mathcal{G}}
 
 \title[Entropic Selection Between Two Flat Strata on the Torus]{Entropic Selection Between Two Flat Strata on the Torus:\\ Complete Solution to Open Problem MAIS-O75}
 \author{Xiao Huang}
 \address{Department of Chemistry, Duke University, Durham, NC 27708, USA}
 \email{xiao.huang@duke.edu, sean.huangxiao@gmail.com}
 \curraddr{ORCID: \href{https://orcid.org/0000-0002-8680-7029}{0000-0002-8680-7029}}
-\date{December 13, 2026}
+\date{December 17, 2026}
 
 \begin{document}
 
 \begin{abstract}
 We resolve all three parts of Open Problem~\texttt{MAIS-O75} (\texttt{MAIS-A7}, Problem~3.6), analyzing isotropic and degenerate diffusion dynamics on the two-torus $\T^2 = (\R/2\pi\mathbb{Z})^2$ for $L(x,y) = \sin^2 x \sin^4 y$, whose zero set $W_0 = L^{-1}(0)$ consists of two vertical circles ($\lambda = \tfrac12$) intersecting two horizontal circles ($\lambda = \tfrac14$).
-First, for isotropic Langevin dynamics $dX_t = -\nabla L(X_t)\,dt + \sqrt{2\varepsilon}\,dB_t$ started at $X_0 = (0, \pi/2)$, an explicit two-dimensional Poisson corrector with exact trigonometric drift cancellation proves $\E_{(0,\pi/2)}[\tau_H] = \frac{\cos^2 \rho}{2\varepsilon}\bigl(1 + O(\varepsilon \log^2(1/\varepsilon))\bigr)$, establishing exit exponent $b = 1$.
-Second, we prove $Z_\varepsilon = 2\Gamma(\tfrac14)B(\tfrac14,\tfrac12)\,\varepsilon^{1/4}(1+O(\varepsilon^{1/2}))$ and establish matching upper and lower spectral-gap bounds $c_- \varepsilon^{5/4} \le \lambda_1(-\cL_\varepsilon) \le \bigl(\frac{16\sqrt{2}}{\Gamma(1/4)^3} + o(1)\bigr)\varepsilon^{5/4}$ via an elementary Muckenhoupt--Hardy basin decomposition and vertical core bridge, proving relaxation time $t_{\mathrm{rel}}(\varepsilon) = \Theta(\varepsilon^{-5/4})$ with $a = \tfrac54$ and no logarithmic ambiguity.
-Third, for degenerate noise $dX_t = -\nabla L(X_t)\,dt + \sqrt{2\varepsilon L(X_t)}\,dB_t$ started off $W_0$, an exact random clock change $s(t) = \int_0^t L(X_u)\,du$ decouples the dynamics into two independent one-dimensional diffusions, proving almost-sure convergence to $W_0$ and determining the exact hitting law uniformly on compact subsets of $\T^2\setminus W_0$: the separatrix $\cos^2 x_0 = |\cos y_0|$ splits arrival between the vertical ($\lambda = \tfrac12$) and horizontal ($\lambda = \tfrac14$) strata, and from $(\pi/4, \pi/2)$ the process selects $\{x = 0\}$ with $(X_\infty^{(2)} - \pi/2)/\sqrt{\varepsilon} \xrightarrow{d} \mathcal{N}(0, 3/4)$.
+First, for isotropic Langevin dynamics $dX_t = -\nabla L(X_t)\,dt + \sqrt{2\varepsilon}\,dB_t$ started at $X_0 = (0, \pi/2)$, an explicit two-dimensional Poisson corrector with exact trigonometric drift cancellation, combined with a transverse exponential Lyapunov barrier and a quadratic strip barrier for the uniform second moment, proves $\E_{(0,\pi/2)}[\tau_H] = \frac{\cos^2 \rho}{2\varepsilon}\bigl(1 + O(\varepsilon \log^2(1/\varepsilon))\bigr)$, establishing exit exponent $b = 1$ (confirming the heuristic prediction of Larsson~\cite{L26}).
+Second, a Mellin--Barnes contour analysis yields the exact two-term expansion $Z_\varepsilon = \frac{\sqrt{2}\,\Gamma(1/4)^3}{\sqrt{\pi}}\,\varepsilon^{1/4}\bigl(1 - \frac{4\sqrt{2}\,\pi^3}{\Gamma(1/4)^6}\,\varepsilon^{1/2} + O(\varepsilon^{5/8})\bigr)$ (with cancellation at $s=\tfrac12$), and matching upper and lower spectral-gap bounds $c_- \varepsilon^{5/4} \le \lambda_1(-\cL_\varepsilon) \le \bigl(\frac{16\sqrt{2}}{\Gamma(1/4)^3} + o(1)\bigr)\varepsilon^{5/4}$ establish relaxation time $t_{\mathrm{rel}}(\varepsilon) = \Theta(\varepsilon^{-5/4})$ with $a = \tfrac54$ and no logarithmic factors.
+Third, for degenerate noise $dX_t = -\nabla L(X_t)\,dt + \sqrt{2\varepsilon L(X_t)}\,dB_t$ started off $W_0$, a random clock change $s(t) = \int_0^t L(X_u)\,du$ decouples the dynamics into two independent one-dimensional Feller-exit diffusions, proving almost-sure convergence $X_t \to X_\infty \in W_0$ for $\varepsilon \in (0,2)$ and establishing a complete uniform coupling theorem over \emph{all} compact subsets $K \subset \T^2 \setminus W_0$---including regions crossing the separatrix $\cos^2 x_0 = |\cos y_0|$ and containing the unstable equilibrium $(\pi/2, \pi/2)$. This yields explicit interior variance formulas (including the $e^{4s_X} = \cos^{-2} x_0$ timing factor in $\sigma_V^2$ and its horizontal counterpart $\sigma_H^2$), the macroscopic separatrix Gaussian crossover and $O(\varepsilon^{1/4})$ crossing-distance law, the asymmetric parabolic-corner crossover $\Phi(2(\alpha^2-\beta)) - \Phi(2(-\alpha^2-\beta))$, and horizontal concentration at $(\pi/2,\pi/2)$ with $\Prob(V_0\cup V_\pi) = O(\sqrt{\varepsilon})$ and $\cos X_\infty^{(1)}/\varepsilon^{1/4} \xrightarrow{d} Z_1/\sqrt{|Z_2|}$.
 \end{abstract}
 
 \maketitle
@@ -49,35 +51,36 @@ Let $\T^2 = (\R / 2\pi\mathbb{Z})^2$ and consider the smooth real-analytic loss
 \begin{equation}\label{eq:loss}
   L(x,y) = \sin^2 x \, \sin^4 y, \qquad (x,y) \in \T^2.
 \end{equation}
-Its zero set $W_0 = L^{-1}(0)$ is the connected union of two vertical circles $V_0 = \{x=0\}$, $V_\pi = \{x=\pi\}$ and two horizontal circles $H_0 = \{y=0\}$, $H_\pi = \{y=\pi\}$. Away from the four crossings $\{0,\pi\}^2$, $L$ vanishes quadratically transversely to $V_0 \cup V_\pi$ ($\lambda = \tfrac12$, $m=1$) and quartically transversely to $H_0 \cup H_\pi$ ($\lambda = \tfrac14$, $m=1$); at each crossing, the critical exponents are $(\tfrac12, \tfrac14)$, giving $\lambda = \tfrac14$ and $m = 1$.
+Its zero set $W_0 = L^{-1}(0)$ is the connected union of two vertical circles $V_0 = \{x=0\}$, $V_\pi = \{x=\pi\}$ and two horizontal circles $H_0 = \{y=0\}$, $H_\pi = \{y=\pi\}$. Away from the four crossings $\{0,\pi\}^2$, $L$ vanishes quadratically transversely to $V_0 \cup V_\pi$ (local learning coefficient $\lambda = \tfrac12$, multiplicity $m=1$) and quartically transversely to $H_0 \cup H_\pi$ ($\lambda = \tfrac14$, $m=1$); at each crossing, the critical exponents are $(\tfrac12, \tfrac14)$, giving $\lambda = \tfrac14$ and $m = 1$ in the sense of~\cite{W09}.
 
 For $\varepsilon > 0$, the isotropic Langevin diffusion solves
 \begin{equation}\label{eq:langevin}
   dX_t = -\nabla L(X_t)\,dt + \sqrt{2\varepsilon}\,dB_t,
 \end{equation}
-with generator $\cL_\varepsilon f = \varepsilon \Delta f - \nabla L \cdot \nabla f$, reversible invariant Gibbs probability measure $\pi_\varepsilon(dx\,dy) = Z_\varepsilon^{-1} e^{-L(x,y)/\varepsilon}\,dx\,dy$, and Dirichlet form $\cE_\varepsilon(f,f) = \varepsilon \int_{\T^2} |\nabla f|^2 \, d\pi_\varepsilon$. Let $\tau_H = \inf\{t \ge 0 : \dist(X_t, \{y \in \{0,\pi\}\}) \le \rho\}$ for fixed small $\rho \in (0, \pi/2)$.
+with generator $\cL_\varepsilon f = \varepsilon \Delta f - \nabla L \cdot \nabla f$, reversible invariant Gibbs probability measure $\pi_\varepsilon(dx\,dy) = Z_\varepsilon^{-1} e^{-L(x,y)/\varepsilon}\,dx\,dy$, and Dirichlet form $\cE_\varepsilon(f,f) = \varepsilon \int_{\T^2} |\nabla f|^2 \, d\pi_\varepsilon$. For fixed small $\rho \in (0, \pi/2)$, set $\tau_H := \inf\{t \ge 0 : \dist(X_t, \{y \in \{0,\pi\}\}) \le \rho\}$.
 
 \begin{theorem}[Part (a): Sharp vertical exit time]\label{thm:exit}
 Fix $\rho \in (0, \pi/2)$. For the isotropic Langevin diffusion~\eqref{eq:langevin} started at $X_0 = (0, \pi/2)$, as $\varepsilon \downarrow 0$,
 \[
   \E_{(0,\pi/2)}[\tau_H] = \frac{\cos^2\rho}{2\varepsilon}\Bigl(1 + O\bigl(\varepsilon \log^2(1/\varepsilon)\bigr)\Bigr).
 \]
-In particular, $\E_{(0,\pi/2)}[\tau_H] = \varepsilon^{-b + o(1)}$ holds with $b = 1$.
+In particular, $\E_{(0,\pi/2)}[\tau_H] = \varepsilon^{-b + o(1)}$ holds with $b = 1$, rigorously confirming the heuristic two-axis Bessel-limit scaling of Larsson~\cite{L26}.
 \end{theorem}
 
-\begin{theorem}[Part (b): Sharp spectral gap and relaxation time]\label{thm:gap}
-As $\varepsilon \downarrow 0$, the partition function satisfies
+\begin{theorem}[Part (b): Sharp partition function, spectral gap, and relaxation time]\label{thm:gap}
+As $\varepsilon \downarrow 0$, the Gibbs partition function satisfies
 \[
-  Z_\varepsilon = \int_{\T^2} e^{-L(x,y)/\varepsilon}\,dx\,dy = 2\Gamma\!\left(\tfrac14\right) B\!\left(\tfrac14, \tfrac12\right)\varepsilon^{1/4}\bigl(1 + O(\varepsilon^{1/2})\bigr) = \frac{\sqrt{2}\,\Gamma(1/4)^3}{\sqrt{\pi}}\,\varepsilon^{1/4}\bigl(1 + O(\varepsilon^{1/2})\bigr),
+  Z_\varepsilon = \int_{\T^2} e^{-L(x,y)/\varepsilon}\,dx\,dy
+  = \frac{\sqrt{2}\,\Gamma(1/4)^3}{\sqrt{\pi}}\,\varepsilon^{1/4}\left(1 - \frac{4\sqrt{2}\,\pi^3}{\Gamma(1/4)^6}\,\varepsilon^{1/2} + O\bigl(\varepsilon^{5/8}\bigr)\right),
 \]
-and the smallest nonzero eigenvalue $\lambda_1(-\cL_\varepsilon)$ of $-\cL_\varepsilon$ on $L^2(\pi_\varepsilon)$ satisfies
+where $\frac{\sqrt{2}\,\Gamma(1/4)^3}{\sqrt{\pi}} = 2\Gamma(\tfrac14)B(\tfrac14,\tfrac12) \approx 38.026231$ and $-\frac{4\sqrt{2}\,\pi^3}{\Gamma(1/4)^6} \approx -0.0772215$. Moreover, the smallest nonzero eigenvalue $\lambda_1(-\cL_\varepsilon)$ of $-\cL_\varepsilon$ on $L^2(\pi_\varepsilon)$ satisfies
 \[
   c_- \, \varepsilon^{5/4} \;\le\; \lambda_1(-\cL_\varepsilon) \;\le\; \left(\frac{16\sqrt{2}}{\Gamma(1/4)^3} + o(1)\right)\varepsilon^{5/4}
 \]
 for a uniform constant $c_- > 0$. Equivalently, the relaxation time $t_{\mathrm{rel}}(\varepsilon) = \lambda_1(-\cL_\varepsilon)^{-1} = \Theta(\varepsilon^{-a})$ holds with $a = \tfrac54$ (with no logarithmic factors).
 \end{theorem}
 
-\begin{theorem}[Part (c): Degenerate noise and basin-selected hitting law]\label{thm:degenerate}
+\begin{theorem}[Part (c): Degenerate noise and uniform hitting law across all compacts]\label{thm:degenerate}
 Consider the degenerate-noise SDE on $\T^2$,
 \begin{equation}\label{eq:deg}
   dX_t = -\nabla L(X_t)\,dt + \sqrt{2\varepsilon L(X_t)}\,dB_t,
@@ -89,14 +92,35 @@ with globally Lipschitz coefficients and $X_0 = (x_0, y_0) \in \T^2 \setminus W_
 \[
   \frac{X_\infty^{(2)} - \pi/2}{\sqrt{\varepsilon}} \;\xrightarrow{d}\; \mathcal{N}\!\left(0, \frac{3}{4}\right).
 \]
-\item[(iii)] On any open cell $\mathcal{C} = (0,\pi)^2$ (and symmetrically on the other three cells of $\T^2 \setminus W_0$ via $x \mapsto \pm x$, $y \mapsto \pm y$), define the deterministic hitting clocks $s_X(x_0) = \tfrac12 \log(1/|\cos x_0|)$ and $s_Y(y_0) = \tfrac14 \log(1/|\cos y_0|)$, so $s_X < s_Y \iff \cos^2 x_0 > |\cos y_0|$. Uniformly over compact subsets $K \subset \T^2 \setminus W_0$ inside each open regime:
-  \begin{itemize}
-  \item If $\cos^2 x_0 > |\cos y_0|$, $X_\infty$ concentrates on the vertical ($\lambda = \tfrac12$) circle $\{x = x_\ast\}$ with $\cos x_\ast = \sgn(\cos x_0)$ and asymptotic coordinate $\cos y_\ast = \cos y_0 / \cos^2 x_0$, with $O(\sqrt{\varepsilon})$ Gaussian fluctuations in $\cos X_\infty^{(2)}$ around $\cos y_\ast$ (variance given explicitly in Proposition~\ref{prop:comp-fluc}).
-  \item If $|\cos y_0| > \cos^2 x_0$, $X_\infty$ concentrates on the horizontal ($\lambda = \tfrac14$) circle $\{y = y_\ast\}$ with $\cos y_\ast = \sgn(\cos y_0)$ and asymptotic coordinate $\cos^2 x_\ast = \cos^2 x_0 / |\cos y_0|$ ($\cos x_\ast$ keeping $\sgn(\cos x_0)$ for $x_0 \notin \{\pi/2, 3\pi/2\}$, and $\cos X_\infty^{(1)}/\sqrt{\varepsilon} \xrightarrow{d} \mathcal{N}(0, (|\cos y_0|^{-1}-1)/2)$ along $x_0 \in \{\pi/2, 3\pi/2\}$).
-  \item On the separatrix $|\cos y_0| = \cos^2 x_0$ ($x_0 \notin \{\pi/2,3\pi/2\}$, $y_0 \notin \{\pi/2,3\pi/2\}$), arrival splits asymptotically $\tfrac12$--$\tfrac12$ between the vertical and horizontal strata within $O(\varepsilon^{1/4})$ of the crossing.
-  \end{itemize}
+\item[(iii)] Let $K \subset \T^2 \setminus W_0$ be \emph{any} compact subset (possibly crossing the separatrix $\cos^2 x_0 = |\cos y_0|$ or containing the unstable equilibria $\{(\pi/2,\pi/2), (3\pi/2,\pi/2), (\pi/2,3\pi/2), (3\pi/2,3\pi/2)\}$). On the canonical cell $(0,\pi)^2$ (and symmetrically on the other three open cells of $\T^2 \setminus W_0$), set $u_0 = \cos x_0$, $v_0 = \cos y_0$, $s_X(u_0) = \tfrac12\log(1/|u_0|)$, $s_Y(v_0) = \tfrac14\log(1/|v_0|)$ (with $s_X(0)=s_Y(0)=+\infty$), and define the explicit coupled Gaussian-linearized variables driven by independent Brownian motions $W^{(1)}, W^{(2)}$:
+\begin{align*}
+  \xi_\infty^{(X)} &:= u_0 - \sqrt{2\varepsilon}\int_0^{s_X(u_0)} e^{-2r}\sqrt{1 - u_0^2 e^{4r}}\,dW_r^{(1)}, &
+  \widehat{\sigma}_X &:= \frac{1}{2}\log_+\frac{1}{|\xi_\infty^{(X)}|}, \\
+  \xi_\infty^{(Y)} &:= v_0 - \sqrt{2\varepsilon}\int_0^{s_Y(v_0)} e^{-4r}\sqrt{1 - v_0^2 e^{8r}}\,dW_r^{(2)}, &
+  \widehat{\sigma}_Y &:= \frac{1}{4}\log_+\frac{1}{|\xi_\infty^{(Y)}|},
+\end{align*}
+and $\widehat{u}_s := \clip_{[-1,1]}\bigl(e^{2s}(u_0 - \sqrt{2\varepsilon}\int_0^{s\wedge s_X} e^{-2r}\sqrt{1-u_0^2 e^{4r}}\,dW_r^{(1)})\bigr)$, $\widehat{v}_s := \clip_{[-1,1]}\bigl(e^{4s}(v_0 - \sqrt{2\varepsilon}\int_0^{s\wedge s_Y} e^{-4r}\sqrt{1-v_0^2 e^{8r}}\,dW_r^{(2)})\bigr)$. Defining the approximating hitting point $\widehat{X}_\infty^{\varepsilon,(x_0,y_0)} \in W_0$ by
+\[
+  \widehat{X}_\infty^{\varepsilon,(x_0,y_0)} :=
+  \begin{cases}
+    \bigl(\arccos(\sgn(\xi_\infty^{(X)})),\, \arccos(\widehat{v}_{\widehat{\sigma}_X})\bigr), & \widehat{\sigma}_X < \widehat{\sigma}_Y,\\
+    \bigl(\arccos(\widehat{u}_{\widehat{\sigma}_Y}),\, \arccos(\sgn(\xi_\infty^{(Y)}))\bigr), & \widehat{\sigma}_Y \le \widehat{\sigma}_X,
+  \end{cases}
+\]
+we have both uniform bounded-Lipschitz convergence of the hitting law and uniform convergence of the stratum-selection probability across all $(x_0,y_0) \in K$:
+\[
+  \sup_{(x_0,y_0) \in K} d_{\mathrm{BL}}\Bigl(\mathcal{L}\bigl(X_\infty^{\varepsilon,(x_0,y_0)}\bigr),\, \mathcal{L}\bigl(\widehat{X}_\infty^{\varepsilon,(x_0,y_0)}\bigr)\Bigr) \;\longrightarrow\; 0,
+\]
+\[
+  \sup_{(x_0,y_0) \in K} \Bigl|\Prob_{(x_0,y_0)}\bigl(X_\infty \in V_0 \cup V_\pi\bigr) - \Prob_{(x_0,y_0)}\bigl(\widehat{\sigma}_X < \widehat{\sigma}_Y\bigr)\Bigr| \;\longrightarrow\; 0
+\]
+as $\varepsilon \downarrow 0$. In particular, this single theorem yields explicit laws across all four dynamical regimes: interior basins (Corollary~\ref{cor:interior}), the macroscopic separatrix transition layer (Corollary~\ref{cor:sep-layer}), the parabolic corner near $(\pi/2,\pi/2)$ (Corollary~\ref{cor:parabolic}), and the unstable equilibrium $(\pi/2,\pi/2)$ itself (Corollary~\ref{cor:unstable}).
 \end{enumerate}
 \end{theorem}
+
+\begin{remark}[Review acknowledgments]
+During peer review on \texttt{Math-for-AI-Safety/MAIS\#73} and~\texttt{\#85}, Bhagyesh Kumar identified three key refinements incorporated in this revision: (1)~the explicit strip barrier $g(y) = \frac{(y-\rho)(\pi-\rho-y)}{2\varepsilon}$ in Lemma~\ref{lem:apriori}; (2)~the removable-pole cancellation at $s = \tfrac12$ via Mellin--Barnes inversion together with the $O(\varepsilon^{1/12})$ collar-mass bound and midpoint variance decomposition in Section~\ref{sec:partb}; and (3)~the missing $e^{4s_X} = \cos^{-2} x_0$ timing factor in Proposition~\ref{prop:comp-fluc} (and Corollary~\ref{cor:interior}). All three repairs are credited explicitly at their points of use below.
+\end{remark}
 
 \section{Proof of Theorem~\ref{thm:exit} (Part (a))}
 
@@ -125,7 +149,7 @@ Hence on $\{|x| \le \pi/4, y \in [\rho, \pi-\rho]\}$,
 \end{equation}
 At the exit boundary $y \in \{\rho, \pi-\rho\}$, $u_0(y) = 0$, while $|\psi(x,y)| \le C x^2/\varepsilon$.
 
-\subsection{Transverse Exponential Confinement and A Priori Moment Bound}
+\subsection{Transverse Exponential Confinement and Uniform Moment Barrier}
 For $\alpha = \tfrac12 c_\rho = \tfrac12 \sin^4\rho > 0$, consider $W(x) = \exp(\alpha \sin^2 x / \varepsilon)$ on $|x| \le \pi/4$. Since $W'(x) = \frac{\alpha\sin(2x)}{\varepsilon} W(x)$ and $W''(x) = \bigl(\frac{2\alpha\cos(2x)}{\varepsilon} + \frac{\alpha^2\sin^2(2x)}{\varepsilon^2}\bigr)W(x)$, we have for $y \in [\rho,\pi-\rho]$:
 \[
   \cL_\varepsilon W(x)
@@ -144,11 +168,38 @@ for small $\varepsilon$. Since $|\Phi_\varepsilon| \le C\varepsilon^{-1}$ on thi
 \]
 so $\Prob(\tau_x < \tau_H) \le C \varepsilon^9$.
 
-\begin{lemma}[Uniform a priori second-moment bound]\label{lem:apriori}
-There exists $C_\rho < \infty$ independent of $\varepsilon \in (0, \varepsilon_0)$ such that $\sup_{(x,y) \in \T^1 \times [\rho, \pi-\rho]} \E_{(x,y)}[\tau_H^2] \le C_\rho \varepsilon^{-2}$.
+\begin{lemma}[Uniform a priori moment bounds via Bhagyesh Kumar's barrier]\label{lem:apriori}
+For every $\varepsilon > 0$ and $\rho \in (0,\pi/2)$,
+\[
+  \sup_{(x,y) \in \T^1 \times [\rho, \pi-\rho]} \E_{(x,y)}[\tau_H] \;\le\; \frac{(\pi - 2\rho)^2}{8\varepsilon},
+  \qquad
+  \sup_{(x,y) \in \T^1 \times [\rho, \pi-\rho]} \E_{(x,y)}[\tau_H^2] \;\le\; \frac{(\pi - 2\rho)^4}{32\varepsilon^2}.
+\]
 \end{lemma}
 \begin{proof}
-For any $(x,y) \in \T^1 \times [\rho, \pi-\rho]$: if $|x - \pi/2| < \delta_0$ (or $|x - 3\pi/2| < \delta_0$), the unstable transverse drift $-\partial_x L = -\sin(2x)\sin^4 y$ satisfies $\partial_{xx}(-L)(\pi/2,y) = 2\sin^4 y \ge 2c_\rho > 0$, so by standard exit-from-saddle estimates (comparing with a linear Ornstein--Uhlenbeck repeller in $x - \pi/2$), $X_t^{(1)}$ escapes $\{|x - \pi/2| < \delta_0\}$ within time $T_1 = C_1 \log(1/\varepsilon)$ with probability at least $1/2$. Outside that neighborhood, $-\nabla_x L$ pulls $X_t^{(1)}$ into $\{|x| \le \pi/4\}$ ($\mathrm{mod}\ \pi$) in deterministic $O(1)$ time with high probability, from which $\Phi_\varepsilon$ yields exit through $\{\rho, \pi-\rho\}$ within time $T_2 = C_2 \varepsilon^{-1}$ with probability bounded below by $p_0 > 0$ uniformly in $(x,y)$. By the Markov property iterated at intervals $T_0 = T_1 + T_2 = O(\varepsilon^{-1})$, $\sup_{x,y}\Prob_{x,y}(\tau_H > k T_0) \le (1 - p_0')^k$, whence $\sup_{x,y}\E_{x,y}[\tau_H^2] \le C_\rho \varepsilon^{-2}$.
+Following Bhagyesh Kumar (\texttt{MAIS\#73}, \texttt{\#85}), define the explicit quadratic strip barrier
+\[
+  g(y) := \frac{(y-\rho)(\pi-\rho-y)}{2\varepsilon}, \qquad (x,y) \in \T^1 \times [\rho, \pi-\rho].
+\]
+Then $g \ge 0$ on $\T^1 \times [\rho, \pi-\rho]$, $g(\rho) = g(\pi-\rho) = 0$, and $\max_{y \in [\rho,\pi-\rho]} g(y) = g(\pi/2) = \frac{(\pi-2\rho)^2}{8\varepsilon}$. Moreover, $g'(y) = \frac{\frac{\pi}{2}-y}{\varepsilon}$ and $g''(y) = -\frac{1}{\varepsilon}$, so on $\T^1 \times [\rho, \pi-\rho]$,
+\[
+  \cL_\varepsilon g(x,y)
+  = \varepsilon g''(y) - (\partial_y L) g'(y)
+  = -1 - \frac{4}{\varepsilon} \sin^2 x \, \sin^3 y \, \cos y \left(\frac{\pi}{2} - y\right)
+  \;\le\; -1,
+\]
+because $\sin^3 y \ge 0$ on $[\rho, \pi-\rho]$, $\cos y \cdot (\frac{\pi}{2}-y) \ge 0$ on $[\rho, \pi/2]$ (both factors nonnegative), and $\cos y \cdot (\frac{\pi}{2}-y) \ge 0$ on $[\pi/2, \pi-\rho]$ (both factors nonpositive). Applying Dynkin's formula to $g(Y_{t \wedge \tau_H})$ for any $(x,y) \in \T^1 \times [\rho, \pi-\rho]$ and letting $t \to \infty$ by monotone convergence gives
+\[
+  \E_{(x,y)}[\tau_H] \le g(y) - \lim_{t\to\infty} \E_{(x,y)}[g(Y_{t \wedge \tau_H})] \le g(y) \le M_1 := \frac{(\pi - 2\rho)^2}{8\varepsilon}.
+\]
+To obtain the uniform second-moment bound, write $\tau_H^2 = 2\int_0^{\tau_H}(\tau_H - t)\,dt = 2\int_0^\infty \mathbf{1}_{\{\tau_H > t\}}(\tau_H - t)\,dt$. By Tonelli's theorem and the Markov property on $\{\tau_H > t\}$ (where $X_t \in \T^1 \times (\rho, \pi-\rho)$),
+\begin{align*}
+  \E_{(x,y)}[\tau_H^2]
+  &= 2 \int_0^\infty \E_{(x,y)}\Bigl[\mathbf{1}_{\{\tau_H > t\}} \E_{X_t}[\tau_H]\Bigr]\,dt \\
+  &\le 2 M_1 \int_0^\infty \Prob_{(x,y)}(\tau_H > t)\,dt
+  = 2 M_1 \E_{(x,y)}[\tau_H]
+  \le 2 M_1^2 = \frac{(\pi - 2\rho)^4}{32\varepsilon^2}.
+\end{align*}
 \end{proof}
 
 \subsection{Conclusion of Theorem~\ref{thm:exit}}
@@ -157,48 +208,114 @@ Applying Dynkin's formula to $\Phi_\varepsilon$ at $\sigma_\varepsilon = \tau_H 
   \E_{(0,\pi/2)}[\sigma_\varepsilon]
   = \frac{\cos^2\rho}{2\varepsilon} - \E_{(0,\pi/2)}[\Phi_\varepsilon(X_{\sigma_\varepsilon})] + O\bigl(\varepsilon\log^2(1/\varepsilon)\bigr)\E_{(0,\pi/2)}[\sigma_\varepsilon].
 \]
-On $\{\tau_H < \tau_x\}$, $u_0(X_{\tau_H}) = 0$ and $|\psi(X_{\tau_H})| \le C r_\varepsilon^2/\varepsilon = O(\log(1/\varepsilon))$; on $\{\tau_x < \tau_H\}$, $|\Phi_\varepsilon| \le C\varepsilon^{-1}$ while $\Prob(\tau_x < \tau_H) = O(\varepsilon^9)$, so $\E[\Phi_\varepsilon(X_{\sigma_\varepsilon})] = O(\log(1/\varepsilon))$. Thus $\E[\sigma_\varepsilon] = \frac{\cos^2\rho}{2\varepsilon} + O(\log^2(1/\varepsilon))$. Finally, by Lemma~\ref{lem:apriori} and Cauchy--Schwarz,
-\[
+On $\{\tau_H < \tau_x\}$, $u_0(X_{\tau_H}) = 0$ and $|\psi(X_{\tau_H})| \le C r_\varepsilon^2/\varepsilon = O(\log(1/\varepsilon))$; on $\{\tau_x < \tau_H\}$, $|\Phi_\varepsilon| \le C\varepsilon^{-1}$ while $\Prob(\tau_x < \tau_H) = O(\varepsilon^9)$, so $\E[\Phi_\varepsilon(X_{\sigma_\varepsilon})] = O(\log(1/\varepsilon))$. Thus $\E[\sigma_\varepsilon] = \frac{\cos^2\rho}{2\varepsilon} + O(\log^2(1/\varepsilon))$. Finally, by Lemma~\ref{lem:apriori} and Cauchy--Schwarz (using $X_{\sigma_\varepsilon} \in \T^1 \times [\rho,\pi-\rho]$),
+\begin{align*}
   0 \le \E_{(0,\pi/2)}[\tau_H - \sigma_\varepsilon]
-  \le \E_{(0,\pi/2)}\bigl[(\tau_H - \sigma_\varepsilon)\mathbf{1}_{\{\tau_x < \tau_H\}}\bigr]
-  \le \Prob(\tau_x < \tau_H)^{1/2} \Bigl(\sup_{x,y}\E_{x,y}[\tau_H^2]\Bigr)^{1/2}
+  &\le \E_{(0,\pi/2)}\bigl[(\tau_H - \sigma_\varepsilon)\mathbf{1}_{\{\tau_x < \tau_H\}}\bigr] \\
+  &\le \Prob(\tau_x < \tau_H)^{1/2} \Bigl(\sup_{(x,y) \in \T^1\times[\rho,\pi-\rho]}\E_{(x,y)}[\tau_H^2]\Bigr)^{1/2}
   = O(\varepsilon^{9/2 - 1}) = O(\varepsilon^{7/2}),
-\]
+\end{align*}
 which completes the proof of Theorem~\ref{thm:exit}. \qed
 
-\section{Proof of Theorem~\ref{thm:gap} (Part (b))}
+\section{Proof of Theorem~\ref{thm:gap} (Part (b))}\label{sec:partb}
 
-\subsection{Asymptotics of the Partition Function $Z_\varepsilon$}
-Partition $\T^2$ around the horizontal strata $H_0^\delta = \T^1 \times (-\delta, \delta)$ and $H_\pi^\delta = \T^1 \times (\pi-\delta, \pi+\delta)$ (for fixed small $\delta \in (0, \pi/4)$). On $\T^2 \setminus (H_0^\delta \cup H_\pi^\delta)$, $\sin^4 y \ge \sin^4 \delta > 0$, so integrating in $x$ gives $O(\varepsilon^{1/2})$. On each horizontal collar $H_0^\delta$:
-\begin{itemize}
-\item For $|x| \le \varepsilon^{1/2}$ (or $|x-\pi| \le \varepsilon^{1/2}$), the integral over $y \in (-\delta,\delta)$ is at most $4\delta \cdot 2\varepsilon^{1/2} = O(\varepsilon^{1/2})$.
-\item For $\sin^2 x \ge \varepsilon$, substituting $u = (\sin^2 x / \varepsilon)^{1/4} y$ (with $\sin^4 y = y^4(1 + O(y^2))$) yields
-  \[
-    \int_{-\delta}^\delta e^{-\sin^2 x \sin^4 y/\varepsilon}\,dy
-    = \frac{\varepsilon^{1/4}}{|\sin x|^{1/2}} \left(\int_{-\infty}^\infty e^{-u^4}\,du\right)\bigl(1 + O(\varepsilon^{1/2}|\sin x|^{-1})\bigr).
-  \]
-\end{itemize}
-Since $\int_{-\infty}^\infty e^{-u^4}\,du = \tfrac12 \Gamma(\tfrac14)$ and $\int_0^{2\pi} |\sin x|^{-1/2}\,dx = 4\int_0^{\pi/2}(\sin x)^{-1/2}\,dx = 2 B(\tfrac14, \tfrac12) = \frac{\sqrt{2}\,\Gamma(1/4)^2}{\sqrt{\pi}}$ (via $t = \sin^2 x$ and $\Gamma(\tfrac14)\Gamma(\tfrac34) = \pi\sqrt{2}$), summing the two equal collars $H_0^\delta$ and $H_\pi^\delta$ gives
+\subsection{Exact Mellin--Barnes Asymptotics of $Z_\varepsilon$}
+To establish the exact two-term expansion of $Z_\varepsilon$ without subtle boundary cancellations, we use Mellin--Barnes inversion (with the removable-pole cancellation at $s = \tfrac12$ noted by Bhagyesh Kumar, \texttt{MAIS\#73}). For any $z > 0$ and $c > 0$,
 \[
-  Z_\varepsilon = 2 \cdot \frac{\Gamma(1/4)}{2} \cdot 2 B\!\left(\tfrac14, \tfrac12\right)\varepsilon^{1/4}\bigl(1 + O(\varepsilon^{1/2})\bigr) = \frac{\sqrt{2}\,\Gamma(1/4)^3}{\sqrt{\pi}}\,\varepsilon^{1/4}\bigl(1 + O(\varepsilon^{1/2})\bigr).
+  e^{-z} = \frac{1}{2\pi i}\int_{c - i\infty}^{c + i\infty} \Gamma(s) z^{-s}\,ds.
 \]
+Setting $z = L(x,y)/\varepsilon$ on $\T^2 \setminus W_0$ with $c \in (0, 1/4)$, we obtain
+\begin{equation}\label{eq:mb-start}
+  Z_\varepsilon = \int_{\T^2} e^{-L(x,y)/\varepsilon}\,dx\,dy
+  = \int_{\T^2} \left(\frac{1}{2\pi i}\int_{c - i\infty}^{c + i\infty} \varepsilon^s \Gamma(s) L(x,y)^{-s}\,ds\right) dx\,dy.
+\end{equation}
+We justify Fubini's theorem on $\T^2 \times (c + i\R)$: for $s = c + it$ with $c \in (0, 1/4)$, $|L(x,y)^{-s}| = |\sin x|^{-2c} |\sin y|^{-4c}$ is integrable on $\T^2$ because $2c < \tfrac12 < 1$ and $4c < 1$, while by Stirling's formula $|\Gamma(c+it)| \sim \sqrt{2\pi}\,|t|^{c - 1/2} e^{-\frac{\pi}{2}|t|}$ as $|t| \to \infty$, so $\int_{-\infty}^\infty |\Gamma(c+it)|\,dt < \infty$. Exchanging integrals and factoring in $x$ and $y$, for $\operatorname{Re}(s) = c \in (0, 1/4)$ the substitution $t = \sin^2\theta$ gives
+\begin{align*}
+  \int_0^{2\pi} |\sin \theta|^{-2\alpha}\,d\theta
+  &= 4\int_0^{\pi/2} (\sin\theta)^{-2\alpha}\,d\theta
+  = 2\int_0^1 t^{-\alpha - 1/2}(1-t)^{-1/2}\,dt \\
+  &= 2 B\!\left(\frac12 - \alpha, \frac12\right)
+  = 2\sqrt{\pi}\,\frac{\Gamma(\frac12 - \alpha)}{\Gamma(1 - \alpha)}
+\end{align*}
+for $\operatorname{Re}(\alpha) < \tfrac12$. Applying this with $\alpha = s$ ($x$-integral) and $\alpha = 2s$ ($y$-integral) yields the exact Mellin--Barnes representation
+\begin{equation}\label{eq:mb-rep}
+  Z_\varepsilon = \frac{1}{2\pi i}\int_{c - i\infty}^{c + i\infty} F_\varepsilon(s)\,ds, \qquad
+  F_\varepsilon(s) := 4\pi\,\varepsilon^s\,\Gamma(s)\,\frac{\Gamma(\frac12 - s)\Gamma(\frac12 - 2s)}{\Gamma(1 - s)\Gamma(1 - 2s)}, \qquad c \in \left(0, \frac14\right).
+\end{equation}
+
+We now verify the vertical decay of $F_\varepsilon(\sigma + it)$ uniformly on $\sigma \in [c, 7/8]$ as $|t| \to \infty$. By Stirling's asymptotic formula, uniformly on compact vertical strips with $|t| \ge 1$,
+\[
+  |\Gamma(\sigma + it)| \sim \sqrt{2\pi}\,|t|^{\sigma - 1/2} e^{-\frac{\pi}{2}|t|},
+  \qquad
+  \left|\frac{\Gamma(\frac12 - s)}{\Gamma(1 - s)}\right| \sim |t|^{-1/2},
+  \qquad
+  \left|\frac{\Gamma(\frac12 - 2s)}{\Gamma(1 - 2s)}\right| \sim \frac{1}{\sqrt{2}}\,|t|^{-1/2},
+\]
+because the exponential factors $e^{-\frac{\pi}{2}|t|}$ (respectively $e^{-\pi|t|}$) in $\Gamma(\frac12 - s)$ and $\Gamma(1 - s)$ (respectively $\Gamma(\frac12 - 2s)$ and $\Gamma(1 - 2s)$) cancel identically in the ratios. Consequently, uniformly for $\sigma \in [c, 7/8]$ and $|t| \ge 1$,
+\[
+  |F_\varepsilon(\sigma + it)| \;\le\; C\,\varepsilon^\sigma\,|t|^{\sigma - 3/2}\,e^{-\frac{\pi}{2}|t|}.
+\]
+Because of this exponential decay in $|t|$, the horizontal segments $\operatorname{Im}(s) = \pm T$ ($\sigma \in [c, 7/8]$) vanish as $T \to \infty$, allowing us to shift the vertical contour rightwards from $\operatorname{Re}(s) = c \in (0, 1/4)$ to $\operatorname{Re}(s) = \frac{7}{8}$ (accounting for the negative orientation of the left edge of the counterclockwise rectangle $[c, 7/8] \times [-T, T]$):
+\begin{equation}\label{eq:mb-shift}
+  Z_\varepsilon = -\sum_{s_0 \in \{1/4, 1/2, 3/4\}} \operatorname{Res}_{s = s_0} F_\varepsilon(s) \;+\; \frac{1}{2\pi i}\int_{\frac78 - i\infty}^{\frac78 + i\infty} F_\varepsilon(s)\,ds.
+\end{equation}
+
+We inspect all candidate singularities of $F_\varepsilon(s)$ in $c < \operatorname{Re}(s) < \frac{7}{8}$:
+\begin{itemize}
+\item \emph{Simple pole at $s = \tfrac14$:} Here $\Gamma(\frac12 - 2s) = -\frac{1}{2(s - 1/4)} + O(1)$, while all other factors are analytic and nonzero. Using $\Gamma(\frac12) = \sqrt{\pi}$ and Euler's reflection identity $\Gamma(\frac14)\Gamma(\frac34) = \pi\sqrt{2}$, we obtain
+\[
+  -\operatorname{Res}_{s = 1/4} F_\varepsilon(s)
+  = 4\pi\,\varepsilon^{1/4}\,\frac{1}{2}\,\frac{\Gamma(\frac14)^2}{\Gamma(\frac34)\Gamma(\frac12)}
+  = 2\pi\,\varepsilon^{1/4}\,\frac{\Gamma(\frac14)^2}{\sqrt{\pi}}\,\frac{\Gamma(\frac14)}{\pi\sqrt{2}}
+  = \frac{\sqrt{2}\,\Gamma(1/4)^3}{\sqrt{\pi}}\,\varepsilon^{1/4}.
+\]
+\item \emph{Removable singularity at $s = \tfrac12$ (Bhagyesh Kumar):} At $s = \tfrac12$, the simple pole of $\Gamma(\frac12 - s) = -\frac{1}{s - 1/2} + O(1)$ cancels identically against the simple zero of $1/\Gamma(1 - 2s) = -2(s - \tfrac12) + O((s - \tfrac12)^2)$, so $\lim_{s \to 1/2} \frac{\Gamma(\frac12 - s)}{\Gamma(1 - 2s)} = 2$ and $\operatorname{Res}_{s = 1/2} F_\varepsilon(s) = 0$.
+\item \emph{Simple pole at $s = \tfrac34$:} Near $s = \tfrac34$, $\frac12 - 2s = -1 - 2(s - \tfrac34)$, so $\Gamma(\frac12 - 2s) = \frac{\Gamma(\frac32 - 2s)}{\frac12 - 2s} = +\frac{1}{2(s - 3/4)} + O(1)$. Evaluating the remaining factors via $\Gamma(-\frac14) = -4\Gamma(\frac34)$ and $\Gamma(-\frac12) = -2\Gamma(\frac12) = -2\sqrt{\pi}$ yields
+\[
+  -\operatorname{Res}_{s = 3/4} F_\varepsilon(s)
+  = -4\pi\,\varepsilon^{3/4}\,\Gamma\!\left(\tfrac34\right)\,\frac{(-4\Gamma(\frac34))(\frac12)}{\Gamma(\frac14)(-2\sqrt{\pi})}
+  = -4\sqrt{\pi}\,\frac{\Gamma(3/4)^2}{\Gamma(1/4)}\,\varepsilon^{3/4}
+  = -\frac{8\pi^{5/2}}{\Gamma(1/4)^3}\,\varepsilon^{3/4},
+\]
+where the last step again uses $\Gamma(\frac34) = \pi\sqrt{2}/\Gamma(\frac14)$. Dividing by the leading term $\frac{\sqrt{2}\,\Gamma(1/4)^3}{\sqrt{\pi}}\,\varepsilon^{1/4}$ gives the exact relative subleading ratio
+\[
+  -\frac{8\pi^{5/2}/\Gamma(1/4)^3}{\sqrt{2}\,\Gamma(1/4)^3/\sqrt{\pi}}\,\varepsilon^{1/2}
+  = -\frac{4\sqrt{2}\,\pi^3}{\Gamma(1/4)^6}\,\varepsilon^{1/2}
+  \;\approx\; -0.0772214864\,\varepsilon^{1/2}.
+\]
+\item \emph{Remainder on $\operatorname{Re}(s) = \tfrac78$:} On the vertical line $s = \frac78 + it$, none of $\frac78+it$, $-\frac38-it$, $-\frac54-2it$, $\frac18-it$, $-\frac34-2it$ hits $\mathbb{Z}_{\le 0}$, and $|F_\varepsilon(\frac78+it)| \le C \varepsilon^{7/8} (1+|t|)^{-5/8} e^{-\frac{\pi}{2}|t|}$. Hence the remainder integral in~\eqref{eq:mb-shift} is $O(\varepsilon^{7/8})$ in absolute size, which is $O(\varepsilon^{5/8})$ relative to $\varepsilon^{1/4}$.
+\end{itemize}
+Combining these four contributions in~\eqref{eq:mb-shift} proves the partition-function asymptotic in Theorem~\ref{thm:gap}.
 
 \subsection{Upper Bound on $\lambda_1(-\cL_\varepsilon)$}
 Take a smooth test function $f_\varepsilon(y)$ depending only on $y$, odd about $y = \pi/2$ and symmetric under $y \mapsto 2\pi - y$ (so $\int_{\T^2} f_\varepsilon \, d\pi_\varepsilon = 0$ by $y \mapsto y + \pi$ invariance). Fix $\eta_\varepsilon = \varepsilon^{1/6}$: set $f_\varepsilon(y) = +1$ for $|y| \le \eta_\varepsilon$, $f_\varepsilon(y) = -1$ for $|y-\pi| \le \eta_\varepsilon$, and on $[\eta_\varepsilon, \pi-\eta_\varepsilon]$ take the optimal flux profile
 \[
   f_\varepsilon'(y) = -\frac{2\sin^2 y}{\int_{\eta_\varepsilon}^{\pi-\eta_\varepsilon} \sin^2 t\,dt}.
 \]
-Because $\pi_\varepsilon(\{|y| \le \eta_\varepsilon\}) + \pi_\varepsilon(\{|y-\pi| \le \eta_\varepsilon\}) = 1 - O(\varepsilon^{1/4})$, we have $\Var_{\pi_\varepsilon}(f_\varepsilon) = 1 - o(1)$. On $y \in [\eta_\varepsilon, \pi-\eta_\varepsilon]$, $\sin^4 y \ge \eta_\varepsilon^4 = \varepsilon^{2/3}$, so the two vertical channels at $x \in \{0,\pi\}$ satisfy
+To bound the mass outside the shrinking collars $\{|y| \le \eta_\varepsilon\} \cup \{|y - \pi| \le \eta_\varepsilon\}$ (fixing an estimate noted by Bhagyesh Kumar), observe that $|\sin x| \ge \frac{2}{\pi}|x|$ on $[-\pi/2, \pi/2]$ and $\pi$-periodicity give
+\[
+  \int_0^{2\pi} e^{-\sin^2 x \sin^4 y / \varepsilon}\,dx
+  = 4\int_0^{\pi/2} e^{-\sin^2 x \sin^4 y / \varepsilon}\,dx
+  \le 4\int_0^{\pi/2} e^{-\frac{4}{\pi^2}x^2 \sin^4 y / \varepsilon}\,dx
+  \le \frac{\pi^{3/2}\sqrt{\varepsilon}}{\sin^2 y}
+\]
+for every $y \in (0, \pi)$. Integrating over $y \in [\eta_\varepsilon, \pi-\eta_\varepsilon]$ (and symmetrically $[\pi+\eta_\varepsilon, 2\pi-\eta_\varepsilon]$) gives total unnormalized mass at most $4\pi^{3/2}\sqrt{\varepsilon}\cot \eta_\varepsilon = O(\sqrt{\varepsilon}/\eta_\varepsilon)$, so dividing by $Z_\varepsilon \asymp \varepsilon^{1/4}$ yields
+\[
+  \pi_\varepsilon\bigl(\{|y| \le \eta_\varepsilon\} \cup \{|y-\pi| \le \eta_\varepsilon\}\bigr)
+  = 1 - O\!\left(\frac{\varepsilon^{1/4}}{\eta_\varepsilon}\right)
+  = 1 - O\bigl(\varepsilon^{1/12}\bigr),
+\]
+whence $\Var_{\pi_\varepsilon}(f_\varepsilon) = 1 - O(\varepsilon^{1/12}) = 1 - o(1)$. On $y \in [\eta_\varepsilon, \pi-\eta_\varepsilon]$, $\sin^4 y \ge \sin^4 \eta_\varepsilon \sim \varepsilon^{2/3}$, so the two vertical channels at $x \in \{0,\pi\}$ satisfy
 \[
   \int_0^{2\pi} e^{-\sin^2 x \sin^4 y / \varepsilon}\,dx = \frac{2\sqrt{\pi\varepsilon}}{\sin^2 y}\bigl(1 + o(1)\bigr) \qquad \text{uniformly on } [\eta_\varepsilon, \pi-\eta_\varepsilon].
 \]
 By $y \mapsto 2\pi - y$ symmetry and $\int_0^\pi \sin^2 y\,dy = \pi/2$,
-\[
+\begin{align*}
   \cE_\varepsilon(f_\varepsilon, f_\varepsilon)
-  = \frac{2\varepsilon}{Z_\varepsilon} \int_{\eta_\varepsilon}^{\pi-\eta_\varepsilon} f_\varepsilon'(y)^2 \left(\int_0^{2\pi} e^{-\sin^2 x \sin^4 y / \varepsilon}\,dx\right) dy
-  = \frac{32 \varepsilon^{3/2}}{\sqrt{\pi}\,Z_\varepsilon}\bigl(1 + o(1)\bigr)
+  &= \frac{2\varepsilon}{Z_\varepsilon} \int_{\eta_\varepsilon}^{\pi-\eta_\varepsilon} f_\varepsilon'(y)^2 \left(\int_0^{2\pi} e^{-\sin^2 x \sin^4 y / \varepsilon}\,dx\right) dy \\
+  &= \frac{32 \varepsilon^{3/2}}{\sqrt{\pi}\,Z_\varepsilon}\bigl(1 + o(1)\bigr)
   = \left(\frac{16\sqrt{2}}{\Gamma(1/4)^3} + o(1)\right)\varepsilon^{5/4}.
-\]
+\end{align*}
 Hence $\lambda_1(-\cL_\varepsilon) \le \cE_\varepsilon(f_\varepsilon,f_\varepsilon)/\Var_{\pi_\varepsilon}(f_\varepsilon) = \bigl(\frac{16\sqrt{2}}{\Gamma(1/4)^3} + o(1)\bigr)\varepsilon^{5/4}$.
 
 \subsection{Matching Elementary Lower Bound on $\lambda_1(-\cL_\varepsilon)$}
@@ -229,21 +346,27 @@ Furthermore, define the collar-anchor average $\bar{f}_{R_0} := \frac{1}{2\varep
 \end{equation}
 where $\bar{f}_{R_\pi}$ is defined analogously on $R_\pi = [-\varepsilon^{1/2}, \varepsilon^{1/2}] \times [\pi-\varepsilon^{1/4}, \pi+\varepsilon^{1/4}]$.
 
-\textbf{Step 2: Vertical core bridge between $R_0$ and $R_\pi$ with cost $O(\varepsilon^{-5/4})$.}
+\textbf{Step 2: Vertical core bridge between $R_0$ and $R_\pi$ and midpoint variance decomposition.}
 Along the entire vertical rectangle $[-\varepsilon^{1/2}, \varepsilon^{1/2}] \times \T^1$, we have $L(x,t) \le \sin^2(\varepsilon^{1/2}) \le \varepsilon$, so $1 \le e \cdot e^{-L(x,t)/\varepsilon}$ everywhere. Writing
 \[
   \bar{f}_{R_\pi} - \bar{f}_{R_0} = \frac{1}{4\varepsilon^{3/4}} \int_{-\varepsilon^{1/2}}^{\varepsilon^{1/2}} \int_{-\varepsilon^{1/4}}^{\varepsilon^{1/4}} \int_{y'}^{\pi + y'} \partial_y f(x,t)\,dt\,dy'\,dx,
 \]
-Cauchy--Schwarz yields
+Jensen's inequality in $(x,y')$ and Cauchy--Schwarz over $[y', \pi+y'] \subset \T^1$ yield
 \begin{equation}\label{eq:bridge}
-  |\bar{f}_{R_\pi} - \bar{f}_{R_0}|^2 \le \frac{\pi + 2\varepsilon^{1/4}}{2\varepsilon^{1/2}} \int_{-\varepsilon^{1/2}}^{\varepsilon^{1/2}} \int_{\T^1} |\partial_y f(x,t)|^2\,dt\,dx \le C_3 \frac{Z_\varepsilon}{\varepsilon^{3/2}} \cE_\varepsilon(f,f) \le C_4 \varepsilon^{-5/4} \cE_\varepsilon(f,f).
+  |\bar{f}_{R_\pi} - \bar{f}_{R_0}|^2 \le \frac{\pi}{2\varepsilon^{1/2}} \int_{-\varepsilon^{1/2}}^{\varepsilon^{1/2}} \int_{\T^1} |\partial_y f(x,t)|^2\,dt\,dx \le C_3 \frac{Z_\varepsilon}{\varepsilon^{3/2}} \cE_\varepsilon(f,f) \le C_4 \varepsilon^{-5/4} \cE_\varepsilon(f,f).
 \end{equation}
-Since $\Var_{\pi_\varepsilon}(f) \le \int_{H_0}(f-\bar{f}_{R_0})^2 d\pi_\varepsilon + \int_{H_\pi}(f-\bar{f}_{R_\pi})^2 d\pi_\varepsilon + \tfrac12 |\bar{f}_{R_\pi} - \bar{f}_{R_0}|^2$, combining~\eqref{eq:basin-var} and~\eqref{eq:bridge} yields $\Var_{\pi_\varepsilon}(f) \le C_5 \varepsilon^{-5/4}\cE_\varepsilon(f,f)$ for every $f \in C^1(\T^2)$, hence $\lambda_1(-\cL_\varepsilon) \ge c_- \varepsilon^{5/4}$ and $a = \tfrac54$. \qed
+Because the rectangle averages $\bar{f}_{R_0}$ and $\bar{f}_{R_\pi}$ are not conditional basin means on $H_0$ and $H_\pi$, we apply Bhagyesh Kumar's midpoint comparison constant $c := \frac{1}{2}(\bar{f}_{R_0} + \bar{f}_{R_\pi})$ (\texttt{MAIS\#73}, \texttt{\#85}). Using $(a+b)^2 \le 2a^2 + 2b^2$, we have $(f - c)^2 \le 2(f - \bar{f}_{R_0})^2 + \frac{1}{2}|\bar{f}_{R_\pi} - \bar{f}_{R_0}|^2$ on $H_0$ and $(f - c)^2 \le 2(f - \bar{f}_{R_\pi})^2 + \frac{1}{2}|\bar{f}_{R_\pi} - \bar{f}_{R_0}|^2$ on $H_\pi$. Integrating against $\pi_\varepsilon$ and using $\pi_\varepsilon(H_0) = \pi_\varepsilon(H_\pi) = \tfrac12$, we obtain the factor-of-two decomposition
+\[
+  \Var_{\pi_\varepsilon}(f)
+  \le \int_{\T^2} (f - c)^2\,d\pi_\varepsilon
+  \le 2\int_{H_0}(f-\bar{f}_{R_0})^2\,d\pi_\varepsilon + 2\int_{H_\pi}(f-\bar{f}_{R_\pi})^2\,d\pi_\varepsilon + \frac{1}{2}|\bar{f}_{R_\pi} - \bar{f}_{R_0}|^2.
+\]
+Combining~\eqref{eq:basin-var} and~\eqref{eq:bridge} yields $\Var_{\pi_\varepsilon}(f) \le C_5 \varepsilon^{-5/4}\cE_\varepsilon(f,f)$ for every $f \in C^1(\T^2)$, hence $\lambda_1(-\cL_\varepsilon) \ge c_- \varepsilon^{5/4}$ and $a = \tfrac54$. \qed
 
 \section{Proof of Theorem~\ref{thm:degenerate} (Part (c))}
 
 \subsection{Global Non-Hitting in Finite $t$-Time and Decoupled Random Time Change}
-Since $\sqrt{L(x,y)} = |\sin x|\sin^2 y$ has weak partial derivatives bounded by $2$, both the drift $-\nabla L$ and diffusion $\sqrt{2\varepsilon L}\,I_2$ in~\eqref{eq:deg} are globally Lipschitz on $\T^2$, guaranteeing strong existence and pathwise uniqueness. On each open cell---by symmetry it suffices to work on $\mathcal{C} = (0,\pi)^2$---apply It\^o's formula to $\log L(X_t)$ up to $\tau_{W_0} = \inf\{t \ge 0 : X_t \in W_0\}$:
+Since $\sqrt{L(x,y)} = |\sin x|\sin^2 y$ has weak partial derivatives bounded by $2$, both the drift $-\nabla L$ and diffusion $\sqrt{2\varepsilon L}\,I_2$ in~\eqref{eq:deg} are globally Lipschitz on $\T^2$, guaranteeing strong existence and pathwise uniqueness (cf.~\cite{W23}). On each open cell---by symmetry it suffices to work on $\mathcal{C} = (0,\pi)^2$---apply It\^o's formula to $\log L(X_t)$ up to $\tau_{W_0} = \inf\{t \ge 0 : X_t \in W_0\}$:
 \[
   d\log L(X_t) = b_{\log L}(X_t)\,dt + \sigma_{\log L}(X_t)\cdot dB_t,
 \]
@@ -259,48 +382,358 @@ Now introduce the additive clock $s(t) = \int_0^t L(X_u)\,du$ and its inverse $\
   d\tilde{X}_s = -2\cot(\tilde{X}_s)\,ds + \sqrt{2\varepsilon}\,dW_s^{(1)}, \qquad
   d\tilde{Y}_s = -4\cot(\tilde{Y}_s)\,ds + \sqrt{2\varepsilon}\,dW_s^{(2)},
 \end{equation}
-up to $\sigma := \sigma_X \wedge \sigma_Y$, where $\sigma_X = \inf\{s : \tilde{X}_s \in \{0,\pi\}\}$ and $\sigma_Y = \inf\{s : \tilde{Y}_s \in \{0,\pi\}\}$. For $\tilde{X}_s$, the scale density is $S_X'(x) = (\sin x)^{2/\varepsilon}$ and speed density is $m_X(x) = (2\varepsilon)^{-1}(\sin x)^{-2/\varepsilon}$. For $\varepsilon \in (0,2)$, $2/\varepsilon > 1$, so at both $0$ and $\pi$, $\int_0^r S_X'(x)\,dx < \infty$, $\int_0^r m_X(x)\,dx = \infty$, and $\int_0^r m_X(x) S_X(x)\,dx < \infty$ ($m_X(x)S_X(x) \sim x$), classifying $\{0,\pi\}$ as accessible finite-time exit boundaries ($\E[\sigma_X] < \infty$, hence $\sigma_X < \infty$ a.s., and similarly $\sigma_Y < \infty$ a.s.). Since $s(t)$ cannot stop strictly below $\sigma$ (where $L$ is bounded away from zero), $s_\infty = \sigma < \infty$ and $\lim_{t\to\infty} X_t = (\tilde{X}_\sigma, \tilde{Y}_\sigma) \in \partial \mathcal{C} \subset W_0$ almost surely.
+up to $\sigma := \sigma_X \wedge \sigma_Y$, where $\sigma_X = \inf\{s \ge 0 : \tilde{X}_s \in \{0,\pi\}\}$ and $\sigma_Y = \inf\{s \ge 0 : \tilde{Y}_s \in \{0,\pi\}\}$ are the exit times of the two independent 1D diffusions extended to all $s \ge 0$ (absorbed at $\{0,\pi\}$). For $\tilde{X}_s$, the scale density is $S_X'(x) = (\sin x)^{2/\varepsilon}$ and speed density is $m_X(x) = (2\varepsilon)^{-1}(\sin x)^{-2/\varepsilon}$. For $\varepsilon \in (0,2)$, $2/\varepsilon > 1$, so at both $0$ and $\pi$, $\int_0^r S_X'(x)\,dx < \infty$, $\int_0^r m_X(x)\,dx = \infty$, and $\int_0^r m_X(x) S_X(x)\,dx < \infty$ ($m_X(x)S_X(x) \sim x$), classifying $\{0,\pi\}$ as accessible finite-time exit boundaries ($\E[\sigma_X] < \infty$, hence $\sigma_X < \infty$ a.s., and similarly $\sigma_Y < \infty$ a.s.). Since $s(t)$ cannot stop strictly below $\sigma$ (where $L$ is bounded away from zero), $s_\infty = \sigma < \infty$ and $\lim_{t\to\infty} X_t = (\tilde{X}_\sigma, \tilde{Y}_\sigma) \in \partial \mathcal{C} \subset W_0$ almost surely. This proves Theorem~\ref{thm:degenerate}(i).
 
-\subsection{Exact Cosine Coordinates and Asymptotic Hitting Laws}
-Set $u_s := \cos \tilde{X}_s \in (-1,1)$ and $v_s := \cos \tilde{Y}_s \in (-1,1)$. By It\^o's formula on~\eqref{eq:decoupled},
+\subsection{Cosine Coordinates and the Named Start $X_0 = (\pi/4, \pi/2)$}
+Set $u_s := \cos \tilde{X}_s \in (-1,1)$ and $v_s := \cos \tilde{Y}_s \in (-1,1)$ (extended as absorbed processes at $\{\pm 1\}$ for all $s \ge 0$). By It\^o's formula on~\eqref{eq:decoupled}, $(u_s, v_s)$ solves independent 1D SDEs
 \begin{equation}\label{eq:uv}
   du_s = (2-\varepsilon)u_s\,ds - \sqrt{2\varepsilon(1-u_s^2)}\,dW_s^{(1)}, \qquad
   dv_s = (4-\varepsilon)v_s\,ds - \sqrt{2\varepsilon(1-v_s^2)}\,dW_s^{(2)}.
 \end{equation}
-At $\varepsilon = 0$, $u_s^{(0)} = u_0 e^{2s}$ and $v_s^{(0)} = v_0 e^{4s}$, hitting $\{\pm 1\}$ at $s_X(x_0) = \tfrac12 \log(1/|u_0|)$ and $s_Y(y_0) = \tfrac14 \log(1/|v_0|)$.
+At $\varepsilon = 0$, $u_s^{(0)} = u_0 e^{2s}$ and $v_s^{(0)} = v_0 e^{4s}$, hitting $\{\pm 1\}$ at $s_X(u_0) = \tfrac12 \log(1/|u_0|)$ and $s_Y(v_0) = \tfrac14 \log(1/|v_0|)$.
 
-\textbf{Case $X_0 = (\pi/4, \pi/2)$:} Here $u_0 = 1/\sqrt{2}$ and $v_0 = 0$, so $s_X = \tfrac14\log 2$ and $s_Y = +\infty$. By~\eqref{eq:uv}, on $[0, s_X + \delta]$, $u_s$ hits $+1$ at $\sigma_X = \tfrac14\log 2 + O_p(\sqrt{\varepsilon})$ while $Z_s := v_s / \sqrt{\varepsilon}$ converges uniformly in $L^2$ to the linear Ornstein--Uhlenbeck repeller $dZ_s = 4 Z_s\,ds - \sqrt{2}\,dW_s^{(2)}$ with $Z_0 = 0$. Therefore $\Prob(\sigma_X < \sigma_Y) \to 1$, $X_\infty \xrightarrow{p} (0, \pi/2)$, and since $v_s = -\sin(y - \pi/2) = -(y - \pi/2) + O(|y-\pi/2|^3)$ near $\pi/2$,
+\textbf{Proof of Theorem~\ref{thm:degenerate}(ii) ($X_0 = (\pi/4, \pi/2)$):}
+Here $u_0 = 1/\sqrt{2}$ and $v_0 = 0$, so $s_X = \tfrac14\log 2$ and $s_Y = +\infty$. By~\eqref{eq:uv}, on $[0, s_X + \delta]$, $u_s$ hits $+1$ at $\sigma_X = \tfrac14\log 2 + O_p(\sqrt{\varepsilon})$ while $Z_s := v_s / \sqrt{\varepsilon}$ converges uniformly in $L^2$ to the linear Ornstein--Uhlenbeck repeller $dZ_s = 4 Z_s\,ds - \sqrt{2}\,dW_s^{(2)}$ with $Z_0 = 0$. Therefore $\Prob(\sigma_X < \sigma_Y) \to 1$, $X_\infty \xrightarrow{p} (0, \pi/2)$, and since $v_s = -\sin(y - \pi/2) = -(y - \pi/2) + O(|y-\pi/2|^3)$ near $\pi/2$,
 \[
   \frac{X_\infty^{(2)} - \pi/2}{\sqrt{\varepsilon}} \;\xrightarrow{d}\; \mathcal{N}\!\left(0, \int_0^{\frac{1}{4}\log 2} 2 e^{8(s_X - r)}\,dr\right) = \mathcal{N}\!\left(0, \frac{e^{2\log 2} - 1}{4}\right) = \mathcal{N}\!\left(0, \frac{3}{4}\right).
 \]
+(Notice this special case also follows immediately from Theorem~\ref{thm:degenerate}(iii) and Corollary~\ref{cor:interior} below.)
 
-\begin{proposition}[Uniform asymptotics on compact interior regimes]\label{prop:comp-fluc}
-For $(x_0, y_0) \in (0,\pi)^2$:
+\subsection{Uniform 1D Exit-Time and Process Coupling Lemma}
+We now analyze the single-coordinate diffusion with parameter $\alpha \in \{2, 4\}$:
+\begin{equation}\label{eq:1d-alpha}
+  du_s = (\alpha - \varepsilon)u_s\,ds - \sqrt{2\varepsilon(1 - u_s^2)}\,dW_s, \qquad u_0 \in [-1 + c_K, 1 - c_K],
+\end{equation}
+absorbed at $\sigma = \inf\{s \ge 0 : |u_s| = 1\}$, where $c_K \in (0,1)$ is fixed. Set $s_0(u_0) := \frac{1}{\alpha}\log\frac{1}{|u_0|}$ (with $s_0(0) := +\infty$) and define the coupled Gaussian-linearized process and exit time
+\begin{equation}\label{eq:1d-hat}
+  \xi_\infty := u_0 - \sqrt{2\varepsilon}\int_0^{s_0(u_0)} e^{-\alpha r}\sqrt{1 - u_0^2 e^{2\alpha r}}\,dW_r, \qquad
+  \widehat{\sigma} := \frac{1}{\alpha}\log_+\frac{1}{|\xi_\infty|},
+\end{equation}
+and $\widehat{u}_s := \clip_{[-1,1]}\bigl(e^{\alpha s}(u_0 - \sqrt{2\varepsilon}\int_0^{s \wedge s_0(u_0)} e^{-\alpha r}\sqrt{1 - u_0^2 e^{2\alpha r}}\,dW_r)\bigr)$. For convenience write $\xi_s := e^{-\alpha s} u_s$ and $u_s^{(0)} := u_0 e^{\alpha s}$.
+
+\begin{lemma}[Uniform 1D Exit-Time and Process Coupling]\label{lem:uniform-1d}
+Fix $\alpha \in \{2,4\}$ and $c_K \in (0,1)$. Uniformly over all $u_0 \in [-1 + c_K, 1 - c_K]$ as $\varepsilon \downarrow 0$:
 \begin{enumerate}
-\item[(a)] On compact subsets of $\{\cos^2 x_0 > |\cos y_0|\}$ (which includes $y_0 = \pi/2, x_0 \neq \pi/2$), uniformly as $\varepsilon \downarrow 0$, $\Prob(\sigma_X < \sigma_Y) = 1 - O(e^{-c/\varepsilon})$, $\tilde{X}_\sigma = 0$ if $x_0 < \pi/2$ ($\pi$ if $x_0 > \pi/2$), and
+\item[(a)] (\emph{Large and moderate starts, $|u_0| \ge \varepsilon^{1/8}$}):
 \[
-  \frac{\cos X_\infty^{(2)} - \frac{\cos y_0}{\cos^2 x_0}}{\sqrt{\varepsilon}} \;\xrightarrow{d}\; \mathcal{N}\!\left(0,\; \sigma_V^2(x_0, y_0)\right),
+  \Prob_{u_0}\Bigl(|\sigma - \widehat{\sigma}| > \varepsilon^{9/16}\Bigr) \le C \varepsilon^{1/16},
+  \qquad
+  \sup_{s \le \sigma \wedge \widehat{\sigma}} |u_s - \widehat{u}_s| \xrightarrow{p} 0 \text{ uniformly.}
 \]
-where $\sigma_V^2(x_0, y_0) = 2\int_0^{s_X} e^{8(s_X - s)}(1 - v_0^2 e^{8s})\,ds + 16 v_\ast^2 \cdot \frac{1}{4} \cdot \left(2\int_0^{s_X} e^{-4s}(1 - u_0^2 e^{4s})\,ds\right)$ (coming from independent $W^{(2)}$ diffusion and $\sigma_X - s_X$ timing jitter).
-\item[(b)] Symmetrically, on compact subsets of $\{|\cos y_0| > \cos^2 x_0\}$, uniformly as $\varepsilon \downarrow 0$, $\Prob(\sigma_Y < \sigma_X) = 1 - O(e^{-c/\varepsilon})$, $\tilde{Y}_\sigma = 0$ if $y_0 < \pi/2$ ($\pi$ if $y_0 > \pi/2$), and $\cos X_\infty^{(1)}$ concentrates around $\sgn(\cos x_0)\sqrt{\cos^2 x_0 / |\cos y_0|}$ with $O(\sqrt{\varepsilon})$ Gaussian fluctuations; when $x_0 = \pi/2$ ($u_0 = 0$), $\cos X_\infty^{(1)}/\sqrt{\varepsilon} \xrightarrow{d} \mathcal{N}(0, (|\cos y_0|^{-1} - 1)/2)$.
-\item[(c)] On the separatrix $\{|\cos y_0| = \cos^2 x_0\}$ off $\{\pi/2\}$, $s_X = s_Y =: s_\ast$ and the centered arrival times $(\sigma_X - s_\ast)/\sqrt{\varepsilon}$ and $(\sigma_Y - s_\ast)/\sqrt{\varepsilon}$ converge jointly to independent centered nondegenerate Gaussians, so $\Prob(\text{vertical stratum}) \to \tfrac12$ and $\Prob(\text{horizontal stratum}) \to \tfrac12$, with distance $O(\varepsilon^{1/4})$ from the crossing.
+\item[(b)] (\emph{Small starts, $|u_0| \le \varepsilon^{1/8}$}):
+\[
+  \Prob_{u_0}\Bigl(|\sigma - \widehat{\sigma}| > \varepsilon^{19/48}\Bigr) \le C \varepsilon^{1/32},
+  \qquad
+  \sup_{s \le \sigma \wedge \widehat{\sigma}} |u_s - \widehat{u}_s| \xrightarrow{p} 0 \text{ uniformly.}
+\]
+\item[(c)] (\emph{Endpoint sign agreement and anti-concentration}): For all $u_0 \in [-1+c_K, 1-c_K]$, $\Prob_{u_0}(u_\sigma \neq \sgn(\xi_\infty)) \to 0$ uniformly. Moreover, $\xi_\infty \sim \mathcal{N}(u_0, \varepsilon \sigma_0^2(u_0))$ with $\sigma_0^2(u_0) = \frac{1 - u_0^2 + u_0^2\log(u_0^2)}{\alpha} \ge c_K' > 0$, so for every $\gamma > 0$, $t \ge 0$, and $\Delta \in (0, 1/4]$,
+\[
+  \Prob_{u_0}\bigl(|\xi_\infty| \le \varepsilon^{1/2 + \gamma}\bigr) \le C_K \varepsilon^\gamma,
+  \qquad
+  \Prob_{u_0}\bigl(|\widehat{\sigma} - t| \le \Delta\bigr) \le C_K \frac{\Delta e^{-\alpha t}}{\sqrt{\varepsilon}} + 2 e^{-c_K^2/\varepsilon}.
+\]
 \end{enumerate}
-\end{proposition}
+\end{lemma}
+
 \begin{proof}
-Because $u_s = e^{(2-\varepsilon)s}\bigl(u_0 - \sqrt{2\varepsilon}\int_0^s e^{-(2-\varepsilon)r}\sqrt{1-u_r^2}\,dW_r^{(1)}\bigr)$ and the analogous identity holds for $v_s$, exponential martingale bounds on $\sup_{s \le s_\ast} |u_s - u_0 e^{2s}|$ and $\sup_{s \le s_\ast} |v_s - v_0 e^{4s}|$ hold uniformly over compact subsets of $(0,\pi)^2$ bounded away from the boundary and from the blow-up of $s_X, s_Y$ (where linearization near $u_0=0$ or $v_0=0$ applies uniformly as well). Since $v_s$ and $u_s$ are independent, delta-method expansion of $\sigma_X - s_X = -\frac{1}{2 u_0 e^{2 s_X}} M_X(s_X) + o_p(\sqrt{\varepsilon})$ (when $u_0 \neq 0$) and $v(\sigma_X) = v_\ast + 4 v_\ast (\sigma_X - s_X) + \sqrt{\varepsilon} \tilde{M}_Y(s_X) + o_p(\sqrt{\varepsilon})$ establishes all three regimes cleanly.
+We establish four clean estimates that assemble into~(a)--(c). Throughout, $C, C_K$ denote positive constants depending only on $c_K$ and $\alpha$.
+
+\medskip
+\noindent\textbf{Step 1: No-blowup inequality and Final Cap Lemma ($1 - \varepsilon^{3/4}$ to $1$).}
+For any $a, b \in [-1,1]$, writing $p = 1 - a^2 \ge 0$ and $q = 1 - b^2 \ge 0$, we have $(\sqrt{p} - \sqrt{q})^2 = p + q - 2\sqrt{pq} \le |p - q|$, whence
+\begin{equation}\label{eq:no-blowup}
+  \bigl|\sqrt{1 - a^2} - \sqrt{1 - b^2}\bigr|^2 \le \bigl|(1 - a^2) - (1 - b^2)\bigr| = |a + b|\,|a - b| \le 2|a - b|,
+\end{equation}
+avoiding any Lipschitz blowup at $|u| = 1$.
+
+Next, let $\tau_{\mathrm{cap}} := \inf\{s \ge 0 : |u_s| \ge 1 - \varepsilon^{3/4}\}$. We show that starting from any $w$ with $|w| \ge 1 - \varepsilon^{3/4}$ (by symmetry assume $w \in [1 - \varepsilon^{3/4}, 1)$), the remaining time $T_1 := \inf\{s \ge 0 : u_s = 1\}$ satisfies
+\begin{equation}\label{eq:final-cap}
+  \Prob_w\bigl(T_1 > \varepsilon^{5/8}\bigr) \le e^{-c/\varepsilon} + \varepsilon^{1/8},
+\end{equation}
+so $\sigma - \tau_{\mathrm{cap}} = O_p(\varepsilon^{3/4}) = o_p(\sqrt{\varepsilon})$ uniformly. Indeed, the generator $\cG f(u) = (\alpha - \varepsilon)u f'(u) + \varepsilon(1 - u^2)f''(u)$ of~\eqref{eq:1d-alpha} has exact scale density $S'(u) = (1 - u^2)^{\frac{\alpha}{2\varepsilon} - \frac{1}{2}}$ (since $\frac{S''(u)}{S'(u)} = -\frac{\alpha-\varepsilon}{\varepsilon}\frac{u}{1-u^2}$). Put $\delta := \varepsilon^{3/4}$ and $a := 1 - 2\delta$. With $p := \frac{\alpha}{2\varepsilon} - \frac{1}{2} > 0$, substituting $z = 1 - u$ gives
+\[
+  \Prob_w(T_a < T_1)
+  = \frac{\int_w^1 (1 - u^2)^p\,du}{\int_a^1 (1 - u^2)^p\,du}
+  \le \frac{\int_0^\delta z^p(2-z)^p\,dz}{\int_0^{2\delta} z^p(2-z)^p\,dz}
+  \le \frac{2^p \int_0^\delta z^p\,dz}{(2 - 2\delta)^p \int_0^{2\delta} z^p\,dz}
+  = \frac{1}{2}\left(\frac{1}{2(1-\delta)}\right)^p
+  \le e^{-c/\varepsilon}
+\]
+for all small $\varepsilon$ (since $2(1 - \varepsilon^{3/4}) \ge 3/2$ and $p \ge \frac{1}{\varepsilon} - \frac{1}{2}$). Meanwhile, on $[a, 1]$, $f(u) := 1 - u$ satisfies $\cG f(u) = -(\alpha - \varepsilon)u \le -(\alpha - \varepsilon)(1 - 2\varepsilon^{3/4}) \le -1$ for small $\varepsilon$. Applying Dynkin's formula at $T_a \wedge T_1$ yields $\E_w[T_a \wedge T_1] \le 1 - w \le \varepsilon^{3/4}$. Because $T_1 = T_a \wedge T_1$ on $\{T_1 < T_a\}$, Markov's inequality gives
+\[
+  \Prob_w(T_1 > \varepsilon^{5/8})
+  \le \Prob_w(T_a < T_1) + \varepsilon^{-5/8}\E_w[T_1 \mathbf{1}_{\{T_1 < T_a\}}]
+  \le e^{-c/\varepsilon} + \varepsilon^{1/8},
+\]
+proving~\eqref{eq:final-cap}.
+
+\medskip
+\noindent\textbf{Step 2: Anti-concentration (proof of~(c), second part).}
+By It\^o isometry, we have $\xi_\infty \sim \mathcal{N}(u_0, \varepsilon \sigma_0^2(u_0))$ with
+\[
+  \sigma_0^2(u_0) = 2\int_0^{s_0(u_0)} e^{-2\alpha r}(1 - u_0^2 e^{2\alpha r})\,dr = \frac{1 - u_0^2 + u_0^2\log(u_0^2)}{\alpha}.
+\]
+Because $h(t) := 1 - t + t\log t$ has $h'(t) = \log t < 0$ on $(0,1]$ and $h(1)=0$, $\sigma_0^2(u_0) \ge \alpha^{-1}h((1-c_K)^2) =: c_K' > 0$ uniformly on $[-1+c_K, 1-c_K]$ (with $\sigma_0^2(0) = 1/\alpha$). Thus the density of $\xi_\infty$ is uniformly bounded by $(2\pi c_K' \varepsilon)^{-1/2}$. Integrating over $\{|z| \le \varepsilon^{1/2+\gamma}\}$ gives $\Prob_{u_0}(|\xi_\infty| \le \varepsilon^{1/2+\gamma}) \le C_K \varepsilon^\gamma$. Similarly, for any $t \ge 0$ and $\Delta \in (0, 1/4]$, $\{|\widehat{\sigma} - t| \le \Delta\} \subset \{|\xi_\infty| \in [e^{-\alpha(t+\Delta)}, e^{-\alpha(t-\Delta)}]\} \cup \{|\xi_\infty| \ge 1\}$ (the atom $\{\widehat{\sigma} = 0\} = \{|\xi_\infty| \ge 1\}$ can contribute only when $t \le \Delta$, and since $|u_0| \le 1 - c_K$ and $\sigma_0^2(u_0) \le \frac{1}{\alpha} \le \frac{1}{2}$, Gaussian tails give $\Prob_{u_0}(|\xi_\infty| \ge 1) \le 2 e^{-c_K^2/(2\varepsilon\sigma_0^2(u_0))} \le 2 e^{-c_K^2/\varepsilon}$). The two intervals $[e^{-\alpha(t+\Delta)}, e^{-\alpha(t-\Delta)}]$ and $[-e^{-\alpha(t-\Delta)}, -e^{-\alpha(t+\Delta)}]$ have total length $4 e^{-\alpha t}\sinh(\alpha \Delta) \le C \Delta e^{-\alpha t}$, yielding $\Prob_{u_0}(|\widehat{\sigma} - t| \le \Delta) \le C_K \Delta e^{-\alpha t}/\sqrt{\varepsilon} + 2 e^{-c_K^2/\varepsilon}$. The exact same Gaussian density bound applies to $u_0 + \sqrt{\varepsilon} G_\infty$, where $G_\infty := -\sqrt{2}\int_0^\infty e^{-\alpha r}\,dW_r \sim \mathcal{N}(0, 1/\alpha)$.
+
+\medskip
+\noindent\textbf{Step 3: Large and moderate starts $|u_0| \ge \varepsilon^{1/8}$ (proof of~(a)).}
+By symmetry assume $u_0 \in [\varepsilon^{1/8}, 1 - c_K]$. Here $s_0 = \frac{1}{\alpha}\log\frac{1}{u_0} \in [\frac{1}{\alpha}\log\frac{1}{1-c_K}, \frac{1}{8\alpha}\log(1/\varepsilon)]$. For $s \le s_0 \wedge \sigma$, variation of constants gives
+\[
+  u_s - u_s^{(0)} = -\varepsilon\int_0^s e^{\alpha(s-r)} u_r\,dr + e^{\alpha s} M_s, \qquad M_s := -\sqrt{2\varepsilon}\int_0^{s \wedge \sigma} e^{-\alpha r}\sqrt{1 - u_r^2}\,dW_r.
+\]
+Since $\langle M \rangle_s \le 2\varepsilon\int_0^s e^{-2\alpha r}\,dr \le \varepsilon/\alpha$, Doob's $L^2$ maximal inequality gives $\E[\sup_{t \le s} |M_t|^2] \le 4\varepsilon/\alpha$. Hence for every $r \in [0, s_0]$,
+\[
+  \E\bigl[\mathbf{1}_{\{r \le \sigma\}} |u_r - u_r^{(0)}|\bigr]
+  \le e^{\alpha r}\left(\frac{\varepsilon}{\alpha} + \sqrt{\frac{4\varepsilon}{\alpha}}\right)
+  \le C \sqrt{\varepsilon}\, e^{\alpha r}.
+\]
+Now compare $u_s$ with $\widehat{u}_s$ on $s \le s_0 \wedge \sigma$:
+\[
+  u_s - \widehat{u}_s
+  = -\varepsilon \int_0^s e^{\alpha(s-r)} u_r\,dr - \sqrt{2\varepsilon}\int_0^s e^{\alpha(s-r)}\bigl(\sqrt{1 - u_r^2} - \sqrt{1 - (u_r^{(0)})^2}\bigr)\,dW_r.
+\]
+Define the deterministic time $s_1 := s_0 - \delta_1$ where $\delta_1 := \frac{\sqrt{\varepsilon}\log(1/\varepsilon)}{\alpha u_0} \le \frac{1}{\alpha}\varepsilon^{3/8}\log(1/\varepsilon)$ (so $s_1 > 0$ for small $\varepsilon$). Multiplying the martingale difference by $e^{-\alpha s}$, applying Doob's inequality on $[0, s_1 \wedge \sigma]$, and using~\eqref{eq:no-blowup} gives
+\begin{align*}
+  \E\Bigl[\sup_{s \le s_1 \wedge \sigma} |u_s - \widehat{u}_s|^2\Bigr]
+  &\le 2\left(\frac{\varepsilon e^{\alpha s_1}}{\alpha}\right)^2 + 16\varepsilon e^{2\alpha s_1}\int_0^{s_1} e^{-2\alpha r}\E\bigl[\mathbf{1}_{\{r \le \sigma\}} |u_r - u_r^{(0)}|\bigr]\,dr \\
+  &\le C\frac{\varepsilon^2}{u_0^2} + C\varepsilon^{3/2} e^{2\alpha s_1}\int_0^{s_1} e^{-\alpha r}\,dr
+  \le C \frac{\varepsilon^{3/2}}{u_0^2}.
+\end{align*}
+Taking square roots yields the $L^2$ error bound $\|\sup_{s \le s_1 \wedge \sigma}|u_s - \widehat{u}_s|\|_{L^2} \le C \frac{\varepsilon^{3/4}}{u_0} \le C\varepsilon^{5/8}$.
+
+By Markov's inequality on $L^2$, the event $\mathcal{E}_1 := \{\sup_{s \le s_1 \wedge \sigma}|u_s - \widehat{u}_s| \le \frac{\varepsilon^{11/16}}{4 u_0}\}$ has probability at least $1 - 16 C^2 \varepsilon^{1/8}$. Moreover, at $s_1$, $u_{s_1}^{(0)} = e^{-\alpha \delta_1} = 1 - \alpha\delta_1 + O(\delta_1^2)$, while the Gaussian fluctuations of $\widehat{u}$ satisfy $\sup_{s \le s_1}|\widehat{u}_s - u_s^{(0)}| \le \frac{\alpha}{4}\delta_1$ outside probability $O(\varepsilon^2)$ (by Doob's exponential martingale inequality for $M^{(0)}$, since $\operatorname{Std}(e^{\alpha s_1}\sqrt{\varepsilon}M_{s_1}^{(0)}) \le C\frac{\sqrt{\varepsilon}}{u_0} \ll \delta_1$). Also the tail $\int_{s_1}^{s_0} e^{-2\alpha r}(1 - u_0^2 e^{2\alpha r})\,dr \le 2\alpha u_0^2 \delta_1^2$, so $e^{\alpha s_0}|\xi_\infty - (u_0 + \sqrt{\varepsilon}M_{s_1}^{(0)})| \le \frac{\varepsilon^{3/4}}{u_0}$ with probability $1 - O(\varepsilon^2)$. On the intersection of these high-probability events, $\sigma > s_1$, $u_{s_1} = e^{\alpha s_1}\xi_\infty + E_1$ with $|E_1| \le \frac{\varepsilon^{11/16}}{3 u_0}$ (so $u_{s_1} \in [1 - 2\alpha\delta_1, 1 - \frac{\alpha}{4}\delta_1]$), and for $s \in [s_1, \tau_{\mathrm{cap}} \wedge (s_1 + 4\delta_1)]$ (provided $u$ stays in $[1 - 3\alpha\delta_1, 1 - \varepsilon^{3/4}]$; backward exit below $1 - 3\alpha\delta_1$ has probability $O(e^{-c/\varepsilon})$ by scale function), the diffusion coefficient satisfies $\sqrt{2\varepsilon(1 - u_r^2)} \le C\sqrt{\varepsilon\delta_1}$, so the accumulated martingale over duration $4\delta_1$ has $L^2$ norm $O(\sqrt{\varepsilon}\,\delta_1) = O(\frac{\varepsilon\log(1/\varepsilon)}{u_0}) \ll \frac{\varepsilon^{11/16}}{u_0}$ (exceeding $\frac{\varepsilon^{11/16}}{12 u_0}$ with probability $O(\varepsilon^{5/8}\log^2(1/\varepsilon)) \ll \varepsilon^{1/8}$). Hence $1 - \varepsilon^{3/4} = u_{\tau_{\mathrm{cap}}} = e^{\alpha \tau_{\mathrm{cap}}}\xi_\infty + E_2$ with $|E_2| \le \frac{\varepsilon^{11/16}}{2 u_0} \le \frac{1}{2}\varepsilon^{9/16}$ (for $u_0 \ge \varepsilon^{1/8}$); since $\alpha \ge 2$, taking logarithms gives $|\tau_{\mathrm{cap}} - \widehat{\sigma}| = \frac{1}{\alpha}|\log(e^{\alpha\tau_{\mathrm{cap}}}\xi_\infty)| \le \frac{1}{2}\varepsilon^{9/16}$ on an event of probability $1 - C\varepsilon^{1/8}$. Adding~\eqref{eq:final-cap} ($|\sigma - \tau_{\mathrm{cap}}| \le \varepsilon^{5/8} \le \frac{1}{2}\varepsilon^{9/16}$ outside probability $e^{-c/\varepsilon} + \varepsilon^{1/8}$) gives $\Prob(|\sigma - \widehat{\sigma}| > \varepsilon^{9/16}) \le C\varepsilon^{1/16}$. Furthermore, for $s \in [s_1 \wedge \sigma \wedge \widehat{\sigma}, \sigma \wedge \widehat{\sigma}]$, both $u_s$ and $\widehat{u}_s$ lie within $O(\delta_1) \le C\varepsilon^{3/8}\log(1/\varepsilon)$ of $+1$, establishing $\sup_{s \le \sigma \wedge \widehat{\sigma}}|u_s - \widehat{u}_s| \to 0$ in probability uniformly.
+
+\medskip
+\noindent\textbf{Step 4: Small starts $|u_0| \le \varepsilon^{1/8}$ (proof of~(b) and sign agreement).}
+Set $\eta := \varepsilon^{1/12}$, $\tau_\eta := \inf\{s \ge 0 : |u_s| \ge \eta\}$, and couple $u_s$ with the linear OU repeller $\bar{u}_s := e^{\alpha s}(u_0 + \sqrt{\varepsilon} G_s)$, where $G_s := -\sqrt{2}\int_0^s e^{-\alpha r}\,dW_r \to G_\infty$ and $\bar{\xi}_s := e^{-\alpha s}\bar{u}_s = u_0 + \sqrt{\varepsilon} G_s$. Set $\gamma := 1/32$, $R := \sqrt{\frac{4}{\alpha}\log(1/\varepsilon)}$, $B := 2(|u_0| + R\sqrt{\varepsilon})$, $\tau_B := \inf\{s \ge 0 : |\xi_s| > B\}$, and define $a_0$ piecewise by $a_0 := |u_0|/2$ if $|u_0| \ge 4 R\sqrt{\varepsilon}$ and $a_0 := \varepsilon^{1/2+\gamma}$ if $|u_0| < 4 R\sqrt{\varepsilon}$, with $T_{\mathrm{cap}}(u_0) := \frac{1}{\alpha}\log\frac{4\eta}{a_0}$. By Doob's exponential martingale inequality, $\Prob(\sup_{s \ge 0}|G_s| > R) \le 2\varepsilon^2$, and by Step~2, $\Prob(|u_0 + \sqrt{\varepsilon} G_\infty| \le \varepsilon^{1/2+\gamma}) \le C_K \varepsilon^\gamma$. Moreover, for $R_s := e^{\alpha s}\sqrt{\varepsilon}(G_\infty - G_s)$, splitting $G_\infty - G_s = (G_\infty - G_k) - (G_s - G_k)$ on each unit interval $[k, k+1]$ ($0 \le k \le T_{\mathrm{cap}}(u_0) \le C\log(1/\varepsilon)$) and applying Doob's exponential martingale inequality to $G_s - G_k$ (quadratic variation $\le \frac{e^{-2\alpha k}}{\alpha}$) yields $\Prob(\sup_{s \le T_{\mathrm{cap}}}|R_s| > C\sqrt{\varepsilon\log(1/\varepsilon)}) \le C\varepsilon^2$.
+
+On $[0, \tau_\eta \wedge \tau_B \wedge T_{\mathrm{cap}}(u_0)]$, write $\Delta \xi_s := \xi_s - \bar{\xi}_s$:
+\[
+  \Delta \xi_s = -\varepsilon\int_0^s \xi_r\,dr - \sqrt{2\varepsilon}\int_0^s e^{-\alpha r}\bigl(\sqrt{1 - u_r^2} - 1\bigr)\,dW_r.
+\]
+For $r \le \tau_\eta \wedge \tau_B$, $|\sqrt{1-u_r^2} - 1| \le u_r^2 = e^{2\alpha r}\xi_r^2 \le e^{2\alpha r}B^2$. Thus the martingale term $N_s$ has quadratic variation at $\tau_\eta \wedge \tau_B \wedge T_{\mathrm{cap}}(u_0)$ bounded by
+\[
+  \langle N \rangle_{T_{\mathrm{cap}}(u_0)} \le \frac{\varepsilon}{\alpha}\,e^{2\alpha T_{\mathrm{cap}}(u_0)} B^4 = \frac{16\varepsilon \eta^2}{\alpha}\frac{B^4}{a_0^2}.
+\]
+Checking both sub-regimes of $|u_0| \le \varepsilon^{1/8}$ gives:
+\begin{itemize}
+\item If $|u_0| \ge 4 R\sqrt{\varepsilon}$, then $a_0 = |u_0|/2$, $|u_0 + \sqrt{\varepsilon}G_\infty| \ge \frac{3}{4}|u_0| > a_0$ on $\{|G_\infty| \le R\}$, and $B \le 3|u_0|$, so $\frac{B}{a_0} \le 6$ and $e^{\alpha T_{\mathrm{cap}}}\sqrt{\langle N \rangle} \le C\sqrt{\varepsilon}\,\eta^2 \frac{B^2}{a_0^2} \le C\sqrt{\varepsilon}\,\eta^2 = C\varepsilon^{2/3}$, while $|\Delta \xi_s| = O_p(\sqrt{\varepsilon}\eta|u_0|) \ll a_0$.
+\item If $|u_0| < 4 R\sqrt{\varepsilon}$, then $a_0 = \varepsilon^{1/2+\gamma} < |u_0 + \sqrt{\varepsilon}G_\infty|$ outside the anti-concentration event and $B \le 10 R\sqrt{\varepsilon}$, so $\frac{B}{a_0} \le 10 R \varepsilon^{-\gamma}$ and $e^{\alpha T_{\mathrm{cap}}}\sqrt{\langle N \rangle} \le C R^2 \varepsilon^{1/2 - 2\gamma}\eta^2$, while $|\Delta \xi_s| = O_p(R^2 \varepsilon^{1-\gamma}\eta) \ll a_0$ (since $1 - \gamma + \frac{1}{12} > \frac12 + \gamma$ for $\gamma = 1/32$).
+\end{itemize}
+The deterministic drift bias satisfies $\varepsilon T_{\mathrm{cap}} B \ll \langle N \rangle^{1/2}$ in both regimes. Consequently, outside an event of probability $O(\varepsilon^\gamma)$, we have $|u_0 + \sqrt{\varepsilon}G_\infty| > a_0$, $\tau_\eta \le T_{\mathrm{cap}}(u_0) \wedge \tau_B$, and
+\[
+  u_{\tau_\eta} = e^{\alpha \tau_\eta}(u_0 + \sqrt{\varepsilon} G_\infty) + O_p\bigl(R^2 \varepsilon^{1/2 - 2\gamma}\eta^2\bigr) + O_p\bigl(\sqrt{\varepsilon\log(1/\varepsilon)}\bigr).
+\]
+Dividing by $\eta = \varepsilon^{1/12}$ (noting $\frac{1}{2} - 2\gamma + \frac{1}{12} = \frac{25}{48} > \frac{19}{48}$ for $\gamma = 1/32$, and $\frac{1}{2} - \frac{1}{12} = \frac{5}{12} = \frac{20}{48} > \frac{19}{48}$), we find $\sgn(u_{\tau_\eta}) = \sgn(u_0 + \sqrt{\varepsilon} G_\infty)$ and
+\[
+  \left|\tau_\eta - \frac{1}{\alpha}\log\frac{\eta}{|u_0 + \sqrt{\varepsilon} G_\infty|}\right| \le \frac{1}{2}\varepsilon^{19/48} \quad \text{w.p. } 1 - O(\varepsilon^\gamma).
+\]
+Moreover, $\xi_\infty - (u_0 + \sqrt{\varepsilon}G_\infty)$ has $L^2$ norm at most $\sqrt{2\varepsilon/\alpha}\,|u_0|$ (bounding $(1-\sqrt{1-u_0^2 e^{2\alpha r}})^2 \le u_0^4 e^{4\alpha r}$ on $[0, s_0]$ and integrating $e^{-2\alpha r}$ on $[s_0, \infty)$). Thus, when $|u_0| \ge 4 R\sqrt{\varepsilon}$, $|\xi_\infty - (u_0 + \sqrt{\varepsilon}G_\infty)|/|u_0 + \sqrt{\varepsilon}G_\infty| \le \varepsilon^{7/16}$ outside probability $O(\varepsilon^{1/8})$; when $|u_0| < 4 R\sqrt{\varepsilon}$, the $L^2$ bound is $C R\varepsilon$, so dividing by $|u_0 + \sqrt{\varepsilon}G_\infty| > \varepsilon^{1/2+\gamma}$ gives ratio $\le C R \varepsilon^{1/2 - 2\gamma} \ll \varepsilon^{19/48}$ outside probability $O(\varepsilon^\gamma)$ (since $\frac{1}{2} - 2\gamma = \frac{21}{48} > \frac{19}{48}$). Hence $\bigl|\frac{1}{\alpha}\log\frac{1}{|u_0 + \sqrt{\varepsilon}G_\infty|} - \widehat{\sigma}\bigr| \le \frac{1}{4}\varepsilon^{19/48}$ and $\sgn(\xi_\infty) = \sgn(u_0 + \sqrt{\varepsilon}G_\infty)$ outside probability $O(\varepsilon^\gamma)$.
+
+Finally, by the strong Markov property at $\tau_\eta$ (where $|u_{\tau_\eta}| = \eta = \varepsilon^{1/12} \ge \varepsilon^{1/8}$), Step~3 applies to $\sigma - \tau_\eta$ started at $u_{\tau_\eta}$: denoting by $\widehat{\sigma}_{\mathrm{rem}} := \frac{1}{\alpha}\log_+\frac{1}{|\xi_{\mathrm{rem}}|}$ the corresponding linearized exit time with $\xi_{\mathrm{rem}} \sim \mathcal{N}(u_{\tau_\eta}, \varepsilon \sigma_0^2(u_{\tau_\eta}))$, Step~3 yields $\Prob(|\sigma - \tau_\eta - \widehat{\sigma}_{\mathrm{rem}}| > \varepsilon^{9/16}) \le C\varepsilon^{1/16}$. Meanwhile, since $\sigma_0^2(\pm \eta) \le \frac{1}{\alpha} \le \frac{1}{2}$, Gaussian tails for $\xi_{\mathrm{rem}} - u_{\tau_\eta}$ give $\Prob(|\widehat{\sigma}_{\mathrm{rem}} - \frac{1}{\alpha}\log\frac{1}{\eta}| > \frac{1}{8}\varepsilon^{19/48}) \le C\exp(-c\eta^2 \varepsilon^{19/24 - 1}) = C\exp(-c\varepsilon^{-1/24})$. Combining both bounds gives $\Prob(|\sigma - \tau_\eta - \frac{1}{\alpha}\log\frac{1}{\eta}| > \frac{1}{4}\varepsilon^{19/48}) \le C\varepsilon^{1/16}$ (as $\varepsilon^{9/16} \ll \varepsilon^{19/48}$). Together with the $\tau_\eta$ bound, the $\frac{1}{\alpha}\log \eta$ terms cancel identically, yielding $\Prob_{u_0}(|\sigma - \widehat{\sigma}| > \varepsilon^{19/48}) \le C \varepsilon^{1/32}$ and $\sup_{s \le \tau_\eta}|u_s - \widehat{u}_s| \to 0$ uniformly; after $\tau_\eta$, Step~3 yields uniform closeness up to $\sigma \wedge \widehat{\sigma}$ as well, completing the proof of Lemma~\ref{lem:uniform-1d}.
+\end{proof}
+
+\subsection{Proof of Uniform Convergence Across All Compacts $K \subset \T^2 \setminus W_0$}
+By symmetry, any compact $K \subset \T^2 \setminus W_0$ splits into at most four compact subsets mapped by coordinate reflections onto a compact subset of $(0,\pi)^2$, on which $(u_0, v_0) = (\cos x_0, \cos y_0) \in [-1+c_K, 1-c_K]^2$ for some $c_K \in (0,1)$. Note first that for any $x, \widehat{x} \in [0,\pi]$ with $x \le \widehat{x}$, $\frac{\widehat{x}-x}{2} \le \frac{x+\widehat{x}}{2} \le \pi - \frac{\widehat{x}-x}{2}$ implies $\sin\frac{x+\widehat{x}}{2} \ge \sin\frac{\widehat{x}-x}{2}$, so $|\cos x - \cos \widehat{x}| = 2\sin\frac{x+\widehat{x}}{2}\sin\frac{\widehat{x}-x}{2} \ge 2\sin^2\frac{\widehat{x}-x}{2} \ge \frac{2}{\pi^2}|x - \widehat{x}|^2$, i.e.,
+\begin{equation}\label{eq:arccos-holder}
+  |\arccos a - \arccos b| \le \frac{\pi}{\sqrt{2}}\,|a - b|^{1/2} \qquad \text{for all } a, b \in [-1, 1].
+\end{equation}
+
+\textbf{Step 1: Uniform stratum-selection convergence.}
+Set $\Delta_X := \varepsilon^{9/16}$ if $|u_0| \ge \varepsilon^{1/8}$ and $\Delta_X := \varepsilon^{19/48}$ if $|u_0| < \varepsilon^{1/8}$, and define $\Delta_Y$ analogously for $v_0$. Set $\Delta := \Delta_X + \Delta_Y \le 2\varepsilon^{19/48}$. Whenever $|\sigma_X - \widehat{\sigma}_X| \le \Delta_X$, $|\sigma_Y - \widehat{\sigma}_Y| \le \Delta_Y$, and $|\widehat{\sigma}_X - \widehat{\sigma}_Y| > \Delta$, the indicators $\mathbf{1}_{\{\sigma_X < \sigma_Y\}}$ and $\mathbf{1}_{\{\widehat{\sigma}_X < \widehat{\sigma}_Y\}}$ are identical. By Lemma~\ref{lem:uniform-1d}(a)--(b), $\Prob(|\sigma_X - \widehat{\sigma}_X| > \Delta_X) + \Prob(|\sigma_Y - \widehat{\sigma}_Y| > \Delta_Y) \le C\varepsilon^{1/32}$ uniformly. To bound $\Prob(|\widehat{\sigma}_X - \widehat{\sigma}_Y| \le \Delta)$ uniformly over $[-1+c_K, 1-c_K]^2$, condition on the independent coordinate in each of the four quadrants of $(|u_0|, |v_0|)$:
+\begin{itemize}
+\item \emph{Both $|u_0| \ge \varepsilon^{1/8}$ and $|v_0| \ge \varepsilon^{1/8}$:} Here $\Delta = 2\varepsilon^{9/16}$. Conditioning on $W^{(2)}$ (so $t = \widehat{\sigma}_Y \ge 0$ is fixed) and applying Lemma~\ref{lem:uniform-1d}(c) with $\alpha = 2$ gives $\Prob(|\widehat{\sigma}_X - \widehat{\sigma}_Y| \le \Delta) \le C_K \frac{\Delta}{\sqrt{\varepsilon}} + 2 e^{-c_K^2/\varepsilon} \le 3 C_K \varepsilon^{1/16}$.
+\item \emph{At least one of $|u_0| \le \varepsilon^{1/8}$ or $|v_0| \le \varepsilon^{1/8}$:} Say $|u_0| \le \varepsilon^{1/8}$ (the case $|v_0| \le \varepsilon^{1/8}$ is identical using $\widehat{\sigma}_Y$ conditioned on $W^{(1)}$). Since $\xi_\infty^{(X)} \sim \mathcal{N}(u_0, \varepsilon\sigma_0^2(u_0))$ with $\sigma_0^2(u_0) \le \frac{1}{2}$, Gaussian tails give $\Prob(|\xi_\infty^{(X)} - u_0| > \sqrt{2\varepsilon\log(1/\varepsilon)}) \le 2\varepsilon^2$; on the complement, $|\xi_\infty^{(X)}| \le 2\varepsilon^{1/8} < 1$, so $e^{-2\widehat{\sigma}_X} = |\xi_\infty^{(X)}| \le 2\varepsilon^{1/8}$. On $\{|\widehat{\sigma}_X - \widehat{\sigma}_Y| \le \Delta\}$ (where $\Delta \le 2\varepsilon^{19/48} \le 1/4$), this forces $e^{-2\widehat{\sigma}_Y} \le e^{2\Delta} e^{-2\widehat{\sigma}_X} \le 4\varepsilon^{1/8}$. Conditioning on $W^{(2)}$ and applying Lemma~\ref{lem:uniform-1d}(c) with $t = \widehat{\sigma}_Y$ yields
+\[
+  \Prob\bigl(|\widehat{\sigma}_X - \widehat{\sigma}_Y| \le \Delta,\; |\xi_\infty^{(X)}| \le 2\varepsilon^{1/8}\bigr)
+  \le C_K \frac{\Delta \, e^{-2\widehat{\sigma}_Y}}{\sqrt{\varepsilon}} + 2 e^{-c_K^2/\varepsilon}
+  \le 4 C_K \frac{\Delta \varepsilon^{1/8}}{\sqrt{\varepsilon}} + 2 e^{-c_K^2/\varepsilon}
+  \le 9 C_K \varepsilon^{1/48}.
+\]
+\end{itemize}
+Because $\Prob(\sigma_X = \sigma_Y) = 0$ (independent non-atomic exit times), $\sup_K |\Prob(X_\infty \in V_0 \cup V_\pi) - \Prob(\widehat{\sigma}_X < \widehat{\sigma}_Y)| \le C_K \varepsilon^{1/48} \to 0$.
+
+\textbf{Step 2: Uniform bounded-Lipschitz convergence.}
+On the good event $\{\mathbf{1}_{\{\sigma_X < \sigma_Y\}} = \mathbf{1}_{\{\widehat{\sigma}_X < \widehat{\sigma}_Y\}}\} \cap \{|\sigma_X - \widehat{\sigma}_X| \le \Delta_X, |\sigma_Y - \widehat{\sigma}_Y| \le \Delta_Y\}$, assume $\sigma_X < \sigma_Y$ and $\widehat{\sigma}_X < \widehat{\sigma}_Y$ (the opposite case is symmetric). By Lemma~\ref{lem:uniform-1d}(c), $u_{\sigma_X} = \sgn(\xi_\infty^{(X)})$ outside probability $o(1)$ uniformly. For the surviving coordinate $v$,
+\[
+  |v_{\sigma_X} - \widehat{v}_{\widehat{\sigma}_X}| \le |v_{\sigma_X} - \widehat{v}_{\sigma_X}| + |\widehat{v}_{\sigma_X} - \widehat{v}_{\widehat{\sigma}_X}|.
+\]
+Notice $\sigma_X \le \sigma_Y \wedge (\widehat{\sigma}_X + \Delta_X) \le (\sigma_Y \wedge \widehat{\sigma}_Y) + \Delta_X$. By Lemma~\ref{lem:uniform-1d}(a)--(b), $\sup_{s \le \sigma_Y \wedge \widehat{\sigma}_Y}|v_s - \widehat{v}_s| \to 0$ in probability uniformly; if $\sigma_X > \sigma_Y \wedge \widehat{\sigma}_Y$ (which can only occur if $\widehat{\sigma}_Y < \sigma_Y$, so $\sigma_X \in [\widehat{\sigma}_Y, \widehat{\sigma}_Y + \Delta_Y]$), both $|v_s|$ and $|\widehat{v}_s|$ remain within $O(\Delta_Y + \varepsilon^{3/8}\log(1/\varepsilon)) \to 0$ of $1$ on that window. Similarly, setting $R_s^{(Y)} := -e^{4s}\sqrt{2\varepsilon}\int_{s\wedge s_Y}^{s_Y} e^{-4r}\sqrt{1-v_0^2 e^{8r}}\,dW_r^{(2)}$ (which satisfies $\sup_{s \le C\log(1/\varepsilon)} |R_s^{(Y)}| = O_p(\sqrt{\varepsilon\log(1/\varepsilon)})$ by the same unit-interval Doob bound as in Lemma~\ref{lem:uniform-1d}), we have $|\widehat{v}_{\sigma_X} - \widehat{v}_{\widehat{\sigma}_X}| \le |e^{4\sigma_X} - e^{4\widehat{\sigma}_X}| |\xi_\infty^{(Y)}| + 2\sup_{s \le C\log(1/\varepsilon)} |R_s^{(Y)}| \le C\Delta_X + O_p(\sqrt{\varepsilon\log(1/\varepsilon)}) \to 0$ uniformly (since $e^{4\widehat{\sigma}_X}|\xi_\infty^{(Y)}| \le e^{4\widehat{\sigma}_Y}|\xi_\infty^{(Y)}| \le 1$ on $\{\widehat{\sigma}_X < \widehat{\sigma}_Y\}$). Combining with~\eqref{eq:arccos-holder}, for every bounded $1$-Lipschitz test function $f$ on $\T^2$ ($\|f\|_\infty \le 1, \|f\|_{\mathrm{Lip}} \le 1$),
+\[
+  \sup_{(x_0,y_0) \in K} \bigl|\E[f(X_\infty)] - \E[f(\widehat{X}_\infty^\varepsilon)]\bigr|
+  \le \sup_{(x_0,y_0) \in K} \E\Bigl[\min\bigl(2,\, \dist_{\T^2}(X_\infty, \widehat{X}_\infty^\varepsilon)\bigr)\Bigr] \longrightarrow 0,
+\]
+proving Theorem~\ref{thm:degenerate}(iii). \qed
+
+\subsection{Explicit Asymptotic Corollaries Across All Four Regimes}
+From Theorem~\ref{thm:degenerate}(iii) and Lemma~\ref{lem:uniform-1d} we directly deduce the explicit laws in every regime of $K \subset \T^2 \setminus W_0$.
+
+\begin{corollary}[Interior off-separatrix regimes, with Bhagyesh Kumar's variance repair]\label{cor:interior}\label{prop:comp-fluc}
+For $(x_0, y_0) \in (0,\pi)^2$, let $u_0 = \cos x_0$, $v_0 = \cos y_0$, $s_X = \tfrac12\log(1/|u_0|)$, $s_Y = \tfrac14\log(1/|v_0|)$, and define the arrival-time fluctuation variances
+\[
+  \tau_X^2(u_0) := \frac{1 - u_0^2 + u_0^2\log(u_0^2)}{8 u_0^2}, \qquad
+  \tau_Y^2(v_0) := \frac{1 - v_0^2 + v_0^2\log(v_0^2)}{64 v_0^2}.
+\]
+\begin{enumerate}
+\item[(a)] \emph{Vertical regime:} Uniformly on compact subsets of $\{\cos^2 x_0 > |\cos y_0|\}$ (which includes $y_0 = \pi/2, x_0 \neq \pi/2$), $\Prob(X_\infty \in V_0 \cup V_\pi) = 1 - O(e^{-c/\varepsilon})$, $X_\infty^{(1)} \xrightarrow{p} 0$ if $x_0 < \pi/2$ ($\pi$ if $x_0 > \pi/2$), and with $v_\ast := \cos y_0 / \cos^2 x_0$,
+\[
+  \frac{\cos X_\infty^{(2)} - v_\ast}{\sqrt{\varepsilon}} \;\xrightarrow{d}\; \mathcal{N}\!\bigl(0,\, \sigma_V^2(x_0,y_0)\bigr),
+\]
+where (incorporating the $e^{4s_X} = u_0^{-2} = \cos^{-2} x_0$ timing factor identified by Bhagyesh Kumar, \texttt{MAIS\#73})
+\begin{align*}
+  \sigma_V^2(x_0,y_0)
+  &= 2\int_0^{s_X} e^{8(s_X - r)}(1 - v_0^2 e^{8r})\,dr + 16 v_\ast^2\,\frac{e^{4s_X}}{4}\cdot 2\int_0^{s_X} e^{-4r}(1 - u_0^2 e^{4r})\,dr \\
+  &= \frac{u_0^{-4} - 1}{4} - 2 v_\ast^2 s_X + 16 v_\ast^2 \tau_X^2(u_0).
+\end{align*}
+In particular, at $(u_0, v_0) = (0.5, 0.2)$, $\sigma_V^2 = 5.37192902\ldots$ (and at $v_0 = 0$, $\sigma_V^2 = \frac{u_0^{-4}-1}{4}$).
+\item[(b)] \emph{Horizontal regime:} Symmetrically, uniformly on compact subsets of $\{|\cos y_0| > \cos^2 x_0\}$ (which includes $x_0 = \pi/2, y_0 \neq \pi/2$), $\Prob(X_\infty \in H_0 \cup H_\pi) = 1 - O(e^{-c/\varepsilon})$, $X_\infty^{(2)} \xrightarrow{p} 0$ if $y_0 < \pi/2$ ($\pi$ if $y_0 > \pi/2$), and with $u_\ast := \cos x_0 / \sqrt{|\cos y_0|}$,
+\[
+  \frac{\cos X_\infty^{(1)} - u_\ast}{\sqrt{\varepsilon}} \;\xrightarrow{d}\; \mathcal{N}\!\bigl(0,\, \sigma_H^2(x_0,y_0)\bigr),
+\]
+where
+\begin{align*}
+  \sigma_H^2(x_0,y_0)
+  &= 2\int_0^{s_Y} e^{4(s_Y - r)}(1 - u_0^2 e^{4r})\,dr + 4 u_\ast^2\,\frac{e^{8s_Y}}{16}\cdot 2\int_0^{s_Y} e^{-8r}(1 - v_0^2 e^{8r})\,dr \\
+  &= \frac{|v_0|^{-1} - 1}{2} - 2 u_\ast^2 s_Y + 4 u_\ast^2 \tau_Y^2(v_0).
+\end{align*}
+In particular, when $x_0 = \pi/2$ ($u_0 = u_\ast = 0$), $\sigma_H^2(\pi/2, y_0) = \frac{|\cos y_0|^{-1} - 1}{2}$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+In~(a), on any compact subset of $\{s_X < s_Y\}$, $\delta := \tfrac12\inf(s_Y - s_X) > 0$ and $|u_0|$ is uniformly bounded away from $0$. Evaluating the exponential martingale bounds for $u_s - u_0 e^{(2-\varepsilon)s}$ and $v_s - v_0 e^{(4-\varepsilon)s}$ up to $s_X + \delta$ gives $\Prob(\sigma_Y \le s_X + \delta) + \Prob(\sigma_X > s_X + \delta) \le C e^{-c/\varepsilon}$. By Theorem~\ref{thm:degenerate}(iii) (or direct delta-method expansion of $\widehat{\sigma}_X - s_X = -\frac{\sgn(u_0)}{2} e^{2s_X} M_X(s_X) + O_p(\varepsilon)$ where $M_X(s) = -\sqrt{2}\int_0^s e^{-2r}\sqrt{1 - u_0^2 e^{4r}}\,dW_r^{(1)}$ and $\widehat{v}_{\widehat{\sigma}_X} = v_\ast + 4 v_\ast(\widehat{\sigma}_X - s_X) + \sqrt{\varepsilon}\, e^{4s_X} M_Y(s_X) + o_p(\sqrt{\varepsilon})$), independence of $W^{(1)}, W^{(2)}$ gives $\sigma_V^2(x_0, y_0) = \Var(e^{4s_X}M_Y(s_X)) + 16 v_\ast^2 \Var(-\frac{\sgn(u_0)}{2}e^{2s_X}M_X(s_X))$. Integrating explicitly using $e^{4s_X} = u_0^{-2}$ and $v_0 e^{4s_X} = v_\ast$ gives the closed form for $\tau_X^2(u_0)$ and $\sigma_V^2(x_0,y_0)$. Part~(b) follows identically with $\widehat{\sigma}_Y - s_Y = -\frac{\sgn(v_0)}{4} e^{4s_Y} M_Y(s_Y) + O_p(\varepsilon)$ and $\widehat{u}_{\widehat{\sigma}_Y} = u_\ast + 2 u_\ast(\widehat{\sigma}_Y - s_Y) + \sqrt{\varepsilon} e^{2s_Y} M_X(s_Y) + o_p(\sqrt{\varepsilon})$, using $e^{4s_Y} = |v_0|^{-1}$ and $u_0 e^{2s_Y} = u_\ast$.
+\end{proof}
+
+\begin{corollary}[Macroscopic separatrix transition layer]\label{cor:sep-layer}
+Suppose $(x_0, y_0) \in (0,\pi)^2$ lies in a compact subset bounded away from $\{x_0 = \pi/2\} \cup \{y_0 = \pi/2\}$ and satisfies
+\[
+  \cos^2 x_0 - |\cos y_0| = c\sqrt{\varepsilon} + o(\sqrt{\varepsilon}) \qquad (c \in \R),
+\]
+with $|\cos y_0| \to q \in (0,1)$ (so $\cos^2 x_0 \to q$). Then:
+\begin{enumerate}
+\item[(a)] The vertical-stratum selection probability exhibits the Gaussian crossover
+\begin{align*}
+  \Prob_{(x_0,y_0)}\bigl(X_\infty \in V_0 \cup V_\pi\bigr)
+  &\;\longrightarrow\;
+  \Phi\!\left(\frac{c}{4q\sqrt{\tau_X^2(\sqrt{q}) + \tau_Y^2(q)}}\right) \\
+  &\;=\; \Phi\!\left(\frac{c}{\sqrt{2q(1 - q + q\log q) + \frac{1}{4}(1 - q^2 + q^2\log(q^2))}}\right).
+\end{align*}
+\item[(b)] Let $(x_\ast, y_\ast) \in \{0,\pi\}^2$ be the corner matching $(\sgn(\cos x_0), \sgn(\cos y_0))$, and let $\Delta T \sim \mathcal{N}\bigl(\frac{c}{4q},\, \tau_X^2(\sqrt{q}) + \tau_Y^2(q)\bigr)$. Then the rescaled distance of $X_\infty$ from the crossing $(x_\ast, y_\ast)$ satisfies
+\[
+  \frac{\dist\bigl(X_\infty, (x_\ast, y_\ast)\bigr)}{\varepsilon^{1/4}}
+  \;\xrightarrow{d}\;
+  2\sqrt{2}\,(\Delta T)_+^{1/2}\,\mathbf{1}_{\{\Delta T > 0\}} \;+\; 2\,(-\Delta T)_+^{1/2}\,\mathbf{1}_{\{\Delta T < 0\}},
+\]
+corresponding respectively to arrival on $V_0 \cup V_\pi$ ($\Delta T > 0$) and $H_0 \cup H_\pi$ ($\Delta T < 0$).
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+By Theorem~\ref{thm:degenerate}(iii), $\Prob(X_\infty \in V_0\cup V_\pi) - \Prob(\widehat{\sigma}_X < \widehat{\sigma}_Y) \to 0$. Because $\widehat{\sigma}_X < \widehat{\sigma}_Y \iff (\xi_\infty^{(X)})^2 > |\xi_\infty^{(Y)}|$ (on the high-probability set $|\xi_\infty^{(X)}|, |\xi_\infty^{(Y)}| < 1$), expanding $\xi_\infty^{(X)} = u_0 + \sqrt{\varepsilon}M_X(s_X)$ and $\xi_\infty^{(Y)} = v_0 + \sqrt{\varepsilon}M_Y(s_Y)$ gives
+\[
+  \frac{(\xi_\infty^{(X)})^2 - |\xi_\infty^{(Y)}|}{\sqrt{\varepsilon}}
+  = c + 2 u_0 M_X(s_X) - \sgn(v_0) M_Y(s_Y) + o_p(1).
+\]
+Since $\Var(2 u_0 M_X(s_X)) = 16 u_0^4 \tau_X^2(u_0) \to 16 q^2 \tau_X^2(\sqrt{q}) = 2q(1 - q + q\log q)$ and $\Var(M_Y(s_Y)) = 16 v_0^2 \tau_Y^2(v_0) \to 16 q^2 \tau_Y^2(q) = \frac{1}{4}(1 - q^2 + q^2\log(q^2))$, (a) follows immediately. Equivalently, $s_Y - s_X = \frac{1}{4}\log\frac{u_0^2}{|v_0|} = \frac{c\sqrt{\varepsilon}}{4q} + o(\sqrt{\varepsilon})$, while $(\widehat{\sigma}_Y - s_Y)/\sqrt{\varepsilon} - (\widehat{\sigma}_X - s_X)/\sqrt{\varepsilon} \xrightarrow{d} \tilde{T}_Y - \tilde{T}_X \sim \mathcal{N}(0, \tau_X^2(\sqrt{q}) + \tau_Y^2(q))$, so $(\widehat{\sigma}_Y - \widehat{\sigma}_X)/\sqrt{\varepsilon} \xrightarrow{d} \Delta T$. On $\{\widehat{\sigma}_X < \widehat{\sigma}_Y\}$, $1 - |\widehat{v}_{\widehat{\sigma}_X}| = 1 - e^{4(\widehat{\sigma}_X - \widehat{\sigma}_Y)} + o_p(\sqrt{\varepsilon}) = 4\sqrt{\varepsilon}(\Delta T)_+ + o_p(\sqrt{\varepsilon})$, and using $1 - |\cos y| = \frac{1}{2}(y - y_\ast)^2 + O(|y - y_\ast|^4)$ yields $|X_\infty^{(2)} - y_\ast|/\varepsilon^{1/4} = 2\sqrt{2}(\Delta T)_+^{1/2} + o_p(1)$; similarly on $\{\widehat{\sigma}_Y < \widehat{\sigma}_X\}$, $1 - |\widehat{u}_{\widehat{\sigma}_Y}| = 2\sqrt{\varepsilon}(-\Delta T)_+ + o_p(\sqrt{\varepsilon})$ yields $|X_\infty^{(1)} - x_\ast|/\varepsilon^{1/4} = 2(-\Delta T)_+^{1/2} + o_p(1)$.
+\end{proof}
+
+\begin{corollary}[Parabolic corner near $(\pi/2,\pi/2)$]\label{cor:parabolic}
+Fix $\alpha, \beta \in \R$ and consider starting points with $u_0 = \cos x_0 = \alpha\,\varepsilon^{1/4} + o(\varepsilon^{1/4})$ and $v_0 = \cos y_0 = \beta\,\varepsilon^{1/2} + o(\varepsilon^{1/2})$. Let $Z_2 \sim \mathcal{N}(0, 1/4)$. Then as $\varepsilon \downarrow 0$,
+\[
+  \Prob_{(x_0,y_0)}\bigl(X_\infty \in V_0 \cup V_\pi\bigr)
+  \;\longrightarrow\;
+  \Phi\bigl(2(\alpha^2 - \beta)\bigr) - \Phi\bigl(2(-\alpha^2 - \beta)\bigr).
+\]
+In particular, along the deterministic separatrix $\beta = \alpha^2 > 0$, the vertical selection probability is strictly less than $1/2$: $\Prob(X_\infty \in V_0\cup V_\pi) \to \frac{1}{2} - \Phi(-4\alpha^2)$. Furthermore, $\cos X_\infty \xrightarrow{d} \bigl(\sgn(\alpha), \frac{\beta + Z_2}{\alpha^2}\bigr)$ on $\{|\beta + Z_2| < \alpha^2\}$ and $\bigl(\frac{\alpha}{\sqrt{|\beta + Z_2|}}, \sgn(\beta + Z_2)\bigr)$ on $\{|\beta + Z_2| > \alpha^2\}$ (with $\alpha \neq 0$).
+\end{corollary}
+\begin{proof}
+Here $\xi_\infty^{(X)} = \alpha\varepsilon^{1/4} + O_p(\sqrt{\varepsilon})$, so $(\xi_\infty^{(X)})^2/\sqrt{\varepsilon} \xrightarrow{p} \alpha^2$. Meanwhile, defining the centered Gaussian $Z_2 := -\sqrt{2}\int_0^\infty e^{-4r}\,dW_r^{(2)} \sim \mathcal{N}(0, \frac14)$ (since $2\int_0^\infty e^{-8r}\,dr = \frac14$), we obtain
+\[
+  \frac{\xi_\infty^{(Y)}}{\sqrt{\varepsilon}}
+  = \beta - \sqrt{2}\int_0^{s_Y(v_0)} e^{-4r}\sqrt{1 - v_0^2 e^{8r}}\,dW_r^{(2)} + o_p(1)
+  \;\xrightarrow{d}\; \beta + Z_2.
+\]
+By Theorem~\ref{thm:degenerate}(iii), $\Prob(X_\infty \in V_0\cup V_\pi) - \Prob((\xi_\infty^{(X)})^2 > |\xi_\infty^{(Y)}|) \to 0$, and
+\[
+  \Prob\bigl(\alpha^2 > |\beta + Z_2|\bigr)
+  = \Prob\bigl(-\alpha^2 - \beta < Z_2 < \alpha^2 - \beta\bigr)
+  = \Phi\bigl(2(\alpha^2 - \beta)\bigr) - \Phi\bigl(2(-\alpha^2 - \beta)\bigr).
+\]
+On $\{|\beta+Z_2| < \alpha^2\}$, $e^{4\widehat{\sigma}_X} \xi_\infty^{(Y)} = \xi_\infty^{(Y)}/(\xi_\infty^{(X)})^2 \xrightarrow{d} (\beta + Z_2)/\alpha^2$; on $\{|\beta + Z_2| > \alpha^2\}$, $e^{2\widehat{\sigma}_Y}\xi_\infty^{(X)} = \xi_\infty^{(X)}/\sqrt{|\xi_\infty^{(Y)}|} \xrightarrow{d} \alpha/\sqrt{|\beta + Z_2|}$.
+\end{proof}
+
+\begin{corollary}[Unstable equilibrium $(\pi/2, \pi/2)$]\label{cor:unstable}
+At $X_0 = (\pi/2, \pi/2)$ ($u_0 = 0$, $v_0 = 0$), as $\varepsilon \downarrow 0$:
+\begin{enumerate}
+\item[(a)] $\sigma_Y = \frac{1}{8}\log(1/\varepsilon) - \frac{1}{4}\log|Z_2| + o_p(1)$ and $\sigma_X = \frac{1}{4}\log(1/\varepsilon) - \frac{1}{2}\log|Z_1| + o_p(1)$, where $Z_1 \sim \mathcal{N}(0, \tfrac12)$ and $Z_2 \sim \mathcal{N}(0, \tfrac14)$ are independent (so $\sigma_Y \sim \frac{1}{8}\log(1/\varepsilon) \ll \frac{1}{4}\log(1/\varepsilon) \sim \sigma_X$).
+\item[(b)] $\Prob_{(\pi/2,\pi/2)}(X_\infty \in V_0 \cup V_\pi) = \Prob(\sigma_X < \sigma_Y) = O(\sqrt{\varepsilon})$ and furthermore $\Prob_{(\pi/2,\pi/2)}(X_\infty \in H_0) = \Prob_{(\pi/2,\pi/2)}(X_\infty \in H_\pi) = \frac{1}{2} - O(\sqrt{\varepsilon}) \to \frac{1}{2}$.
+\item[(c)] $\displaystyle \frac{\cos X_\infty^{(1)}}{\varepsilon^{1/4}} \;\xrightarrow{d}\; \frac{Z_1}{\sqrt{|Z_2|}} \;\stackrel{d}{=}\; \frac{G_1}{\sqrt{|G_2|}}$, where $G_1, G_2 \stackrel{\text{i.i.d.}}{\sim} \mathcal{N}(0,1)$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+Part~(a) follows immediately from Lemma~\ref{lem:uniform-1d}(b) at $u_0 = v_0 = 0$, since $\xi_\infty^{(X)} = \sqrt{\varepsilon} Z_1$ and $\xi_\infty^{(Y)} = \sqrt{\varepsilon} Z_2$ with $Z_1 = -\sqrt{2}\int_0^\infty e^{-2r}\,dW_r^{(1)} \sim \mathcal{N}(0, \tfrac12)$ and $Z_2 = -\sqrt{2}\int_0^\infty e^{-4r}\,dW_r^{(2)} \sim \mathcal{N}(0, \tfrac14)$ independent.
+
+To prove the sharp quantitative rate $\Prob(\sigma_X < \sigma_Y) = O(\sqrt{\varepsilon})$ in~(b), we establish $\E_0[e^{-4\sigma_X}] = O(\varepsilon)$ and $\Prob_0(\sigma_Y > s) \le C\min(1, \frac{e^{-4s}}{\sqrt{\varepsilon}})$ for all $s \ge 0$. First, since $\xi_s^{(X)} = e^{-2s} u_s$ satisfies $e^{\varepsilon s}\xi_s^{(X)} = -\sqrt{2\varepsilon}\int_0^s e^{-(2-\varepsilon)r}\sqrt{1 - u_r^2}\,dW_r^{(1)}$ (with quadratic variation bounded by $\frac{\varepsilon}{2-\varepsilon} \le \varepsilon$ for $\varepsilon \in (0,1)$), the exponential martingale inequality gives $\Prob_0(\sigma_X \le s) \le \Prob(\sup_{r \le s} |e^{\varepsilon r}\xi_r^{(X)}| \ge e^{-(2-\varepsilon)s}) \le 2\exp(-e^{-2(2-\varepsilon)s}/(2\varepsilon))$. Integrating against $4 e^{-4s}\,ds$ gives
+\begin{align*}
+  \E_0[e^{-4\sigma_X}] &= \int_0^\infty 4 e^{-4s} \Prob_0(\sigma_X \le s)\,ds \\
+  &\le \int_{\frac14\log(1/\varepsilon)}^\infty 4 e^{-4s}\,ds + 2\int_0^{\frac14\log(1/\varepsilon)} 4 e^{-4s} \exp\!\left(-\frac{e^{-4s}}{2\varepsilon}\right) ds
+  = O(\varepsilon).
+\end{align*}
+Second, in angle coordinates $z_s := \tilde{Y}_s - \pi/2 \in (-\pi/2, \pi/2)$,~\eqref{eq:decoupled} reads $dz_s = 4\tan(z_s)\,ds + \sqrt{2\varepsilon}\,dW_s^{(2)}$ with $z_0 = 0$. By Tanaka's formula, $r_s := |z_s|$ satisfies $dr_s = 4\tan(r_s)\,ds + \sqrt{2\varepsilon}\,d\beta_s + dL_s^0(z)$ for $s < \sigma_Y$, where $\beta_s = \int_0^s \sgn(z_u)\,dW_u^{(2)}$ is a standard Brownian motion. Let $\bar{r}_s \ge 0$ solve the reflected linear OU equation $d\bar{r}_s = 4\bar{r}_s\,ds + \sqrt{2\varepsilon}\,d\beta_s + d\ell_s$ with $\bar{r}_0 = 0$ (which has the exact law of $|\bar{z}_s|$ for $d\bar{z}_s = 4\bar{z}_s\,ds + \sqrt{2\varepsilon}\,dW_s$, $\bar{z}_0 = 0$). Applying Tanaka's formula to $(\bar{r}_s - r_s)_+$ up to $\sigma_Y$: since $\bar{r}_s - r_s$ has zero quadratic variation (so its right-hand local time vanishes), $\ell_s$ cannot increase on $\{\bar{r}_s > r_s \ge 0\}$, $dL_s^0(z) \ge 0$, and $\tan(r_s) \ge r_s$ on $[0,\pi/2)$, we have
+\[
+  (\bar{r}_{s \wedge \sigma_Y} - r_{s \wedge \sigma_Y})_+ \le 4\int_0^{s \wedge \sigma_Y} (\bar{r}_u - r_u)_+\,du,
+\]
+so Gr\"onwall's inequality forces $|z_s| \ge \bar{r}_s$ a.s.\ for all $s < \sigma_Y$. Consequently, for all $s \ge 1$, since $\bar{z}_s \sim \mathcal{N}(0, \frac{\varepsilon}{4}(e^{8s} - 1))$,
+\[
+  \Prob_0(\sigma_Y > s) \le \Prob_0\bigl(|\bar{z}_s| < \pi/2\bigr) \le \frac{\pi}{\sqrt{2\pi}} \frac{2}{\sqrt{\varepsilon(e^{8s} - 1)}} \le C \frac{e^{-4s}}{\sqrt{\varepsilon}}.
+\]
+By independence of $\sigma_X$ and $\sigma_Y$, $\Prob_0(\sigma_X < \sigma_Y) = \E_0[\Prob_0(\sigma_Y > \sigma_X \mid \sigma_X)] \le C \varepsilon^{-1/2}\E_0[e^{-4\sigma_X}] = O(\sqrt{\varepsilon})$. By exact $v \mapsto -v$ symmetry of~\eqref{eq:uv} at $(0,0)$, $\Prob(X_\infty \in H_0) = \Prob(X_\infty \in H_\pi) = \tfrac12\Prob(\sigma_Y < \sigma_X) = \tfrac12 - O(\sqrt{\varepsilon})$.
+
+Finally, for~(c), Theorem~\ref{thm:degenerate}(iii) gives $\widehat{u}_{\widehat{\sigma}_Y} = e^{2\widehat{\sigma}_Y}\xi_\infty^{(X)} = \varepsilon^{-1/4}|Z_2|^{-1/2} \cdot \sqrt{\varepsilon} Z_1 = \varepsilon^{1/4}\frac{Z_1}{\sqrt{|Z_2|}}$ on $\{\widehat{\sigma}_Y \le \widehat{\sigma}_X\}$ (which has probability $1 - O(\sqrt{\varepsilon})$), and $u_{\sigma_Y} - \widehat{u}_{\widehat{\sigma}_Y} = e^{2\widehat{\sigma}_Y}\bigl(e^{2(\sigma_Y - \widehat{\sigma}_Y)} \xi_{\sigma_Y}^{(X)} - \xi_\infty^{(X)}\bigr) + o_p(\varepsilon^{1/4}) = o_p(\varepsilon^{1/4})$ because $\sigma_Y - \widehat{\sigma}_Y = o_p(1)$ and $\xi_\infty^{(X)} - \xi_{\sigma_Y}^{(X)}$ has standard deviation $O(\sqrt{\varepsilon} e^{-2\sigma_Y}) = O(\varepsilon^{3/4}) = o(\varepsilon^{1/2})$. Noting $Z_1 = G_1/\sqrt{2}$ and $Z_2 = G_2/2$ yields $Z_1/\sqrt{|Z_2|} = G_1/\sqrt{|G_2|}$.
 \end{proof}
 
 \section{Symbolic and Numerical Verification}
 
-All analytical identities and numerical predictions were verified independently:
+All analytical identities, review repairs, and uniform asymptotic laws were verified independently in code:
 \begin{itemize}
-\item \texttt{verify.py}: Exact symbolic verification in SymPy checking the PDE cancellations in~\eqref{eq:LPhi}, the Lyapunov inequality, the Beta/Gamma constants in Theorem~\ref{thm:gap} ($Z_\varepsilon \varepsilon^{-1/4} \to 38.0262313951$, upper-bound spectral gap coefficient $\frac{16\sqrt{2}}{\Gamma(1/4)^3} = 0.4747792777$), and the time-changed cosine generators and variance $\tfrac34$ in Theorem~\ref{thm:degenerate}.
-\item \texttt{independent\_check.py} (Slurm job \texttt{3392897} on partition \texttt{et3}, $309.62\text{ s}$):
+\item \texttt{verify.py} (\texttt{python3 -I -B verify.py}): Exact symbolic verification in SymPy checking the PDE cancellations in~\eqref{eq:LPhi}, the Lyapunov inequality, Bhagyesh Kumar's barrier $g(y)$ and $\cL_\varepsilon g \le -1$, the Mellin--Barnes factorization, leading pole $s=\tfrac14$ ($Z_\varepsilon \varepsilon^{-1/4} \to 38.0262313951$), removable pole $s=\tfrac12$, subleading pole $s=\tfrac34$ (relative coefficient $-\frac{4\sqrt{2}\pi^3}{\Gamma(1/4)^6} = -0.0772214864$), upper-bound spectral gap coefficient $\frac{16\sqrt{2}}{\Gamma(1/4)^3} = 0.4747792777$, midpoint variance identity, log-separability, scale density $S'(u)$, no-blowup inequality, exact variances $\sigma_V^2(0.5,0.2) = 5.371929$ and $\sigma_H^2(0.2,0.5) = 0.480343$, and separatrix/corner crossover identities --- all assertions passed.
+\item \texttt{independent\_check.py} (Slurm job \texttt{3401013} on partition \texttt{et3\_medmem}, node \texttt{et019}, 20 CPUs, $141.03\text{ s}$):
   \begin{itemize}
-  \item \emph{Part~(a)}: 4,000-path isotropic Langevin Monte Carlo from $(0,\pi/2)$ with $\rho = 0.4$ (limit $\cos^2(0.4)/2 = 0.424177$): $\varepsilon\E[\tau_H] = 0.49226$ ($\varepsilon=0.08$), $0.47729$ ($\varepsilon=0.04$), $0.46368$ ($\varepsilon=0.02$), $0.45161$ ($\varepsilon=0.01$).
-  \item \emph{Part~(b)}: 2D finite-volume symmetric sparse eigensolver up to $320 \times 320$: $Z_\varepsilon\varepsilon^{-1/4} = 37.6327 \to 37.9239$ (limit $38.0262$) and $\lambda_1\varepsilon^{-5/4} = 0.50530 \to 0.48835$ (limit $0.47478$), fitted log-log slope $1.2584$ across $\varepsilon \in \{0.005, 0.0025, 0.00125\}$, and full periodic $\T^2$ cross-check at $\varepsilon=0.01$ matching Neumann to 5 digits ($0.00157651$ vs.\ $0.00157656$).
-  \item \emph{Part~(c)}: 5,000-path time-changed SDE simulations from $(\pi/4, \pi/2)$ hit $\{x=0\}$ in $100\%$ of paths across $\varepsilon \in \{0.02, 0.005, 0.001\}$, with mean clock $\E[\sigma] = 0.17393$ (limit $\frac14\log 2 = 0.17329$) and normalized sample variance $0.7817$, $0.7344$, $0.7310$ (limit $3/4 = 0.75$); off-separatrix compact points matched the analytic landing coordinates to within $5\times 10^{-4}$ rad.
+  \item \emph{Part~(a)}: 4,000-path isotropic Langevin Monte Carlo from $(0,\pi/2)$ with $\rho = 0.4$ (limit $\cos^2(0.4)/2 = 0.424177$): $\varepsilon\E[\tau_H] = 0.49419$ ($\varepsilon=0.08$), $0.48571$ ($\varepsilon=0.04$), $0.46358$ ($\varepsilon=0.02$), $0.44889$ ($\varepsilon=0.01$).
+  \item \emph{Part~(b)}: High-precision numerical quadrature across $\varepsilon \in \{10^{-3},\dots,10^{-8}\}$ confirms that $(Z_\varepsilon / (C_0\varepsilon^{1/4}) - 1)/\sqrt{\varepsilon}$ converges monotonically from $-0.076254$ ($\varepsilon=10^{-3}$) and $-0.077123$ ($\varepsilon=10^{-5}$) to $-0.077218$ ($\varepsilon=10^{-8}$), matching the exact Mellin--Barnes subleading ratio $-\frac{4\sqrt{2}\pi^3}{\Gamma(1/4)^6} = -0.0772215$. Sparse 2D finite-volume eigensolver up to $320\times 320$ grids yields $Z_\varepsilon\varepsilon^{-1/4} = 37.6327 \to 37.9239$ (limit $38.0262$), $\lambda_1\varepsilon^{-5/4} = 0.50530 \to 0.48835$ (limit $0.47478$), fitted log-log slope $1.2584$ (exact $a = 5/4$), and periodic $\T^2$ cross-check at $\varepsilon = 0.01$ matching Neumann to 5 digits ($0.00157651$ vs.\ $0.00157656$).
+  \item \emph{Part~(c)}: 5,000-path SDE simulations from $(\pi/4,\pi/2)$ ($100\%$ $\{x=0\}$ hits, $\E[\sigma]=0.17393$ vs.\ $0.17329$, normalized variance $0.7310$ vs.\ $0.75$ at $\varepsilon=0.001$), compact off-separatrix tests matching landing coordinates to $5\times 10^{-4}\text{ rad}$, and 40,000--50,000-path parallel cosine-SDE Monte Carlo at $\varepsilon = 10^{-5}$ ($0$ unfinished paths throughout):
+    \begin{itemize}
+    \item[(i)] Interior vertical $(u_0=0.5, v_0=0.2)$ ($50{,}000$ paths): $\hat{v}_{\mathrm{mean}} = 0.80002$ (pred.\ $0.8$), normalized variance $5.3955$ vs.\ repaired $\sigma_V^2 = 5.37193$; interior horizontal $(u_0=0.2, v_0=0.5)$ ($50{,}000$ paths): $\hat{u}_{\mathrm{mean}} = 0.28285$ (pred.\ $0.28284$), normalized variance $0.4783$ vs.\ $\sigma_H^2 = 0.48034$.
+    \item[(ii)] Separatrix crossover curve $v_0 = 0.25$, $u_0 = \sqrt{0.25 + c\sqrt{\varepsilon}}$ ($40{,}000$ paths each): empirical $\Prob(V_0\cup V_\pi)$ gives $0.00065$ ($c=-2$, pred.\ $0.00071$), $0.05685$ ($c=-1$, pred.\ $0.05529$), $0.49978$ ($c=0$, pred.\ $0.50000$), $0.94285$ ($c=1$, pred.\ $0.94471$), $0.99935$ ($c=2$, pred.\ $0.99929$); at $c=0$, conditional second moments of crossing distance satisfy $\E[\Delta y^2 \mathbf{1}_{V}]/\sqrt{\varepsilon} = 2.0063$ (pred.\ $2.0002$) and $\E[\Delta x^2 \mathbf{1}_{H}]/\sqrt{\varepsilon} = 0.9983$ (pred.\ $1.0001$).
+    \item[(iii)] Parabolic corner $u_0 = \alpha\varepsilon^{1/4}$, $v_0 = \beta\varepsilon^{1/2}$ ($40{,}000$ paths each): empirical vs.\ $\Phi(2(\alpha^2-\beta)) - \Phi(2(-\alpha^2-\beta))$ gives $0.33968$ vs.\ $0.34134$ at $(0.5, 0.25)$, $0.47390$ vs.\ $0.47500$ at $(0.7, 0.49)$, $0.50323$ vs.\ $0.49997$ at $(1.0, 1.0)$ (all on $\beta = \alpha^2$), $0.79883$ vs.\ $0.79945$ at $(0.8, 0.0)$, and $0.29130$ vs.\ $0.28818$ at $(0.6, 0.6)$.
+    \item[(iv)] Unstable equilibrium $(\pi/2,\pi/2)$ ($40{,}000$ paths each for $\varepsilon \in \{10^{-3}, 10^{-4}, 10^{-5}\}$):
+      $\Prob(V_0\cup V_\pi)$ decays as $0.02523 \to 0.00833 \to 0.00230$ (matching $\sqrt{2/\pi}\sqrt{\varepsilon}$: $0.02523$, $0.00798$, $0.00252$);
+      $\Prob(H_0) \approx \Prob(H_\pi) = 0.4935, 0.5042$ at $\varepsilon=10^{-5}$;
+      $\E[\sigma_Y] = 1.7684$ (leading $\tfrac18\log(1/\varepsilon)$ plus shift $0.3321$ gives $1.771$); and Kolmogorov--Smirnov test of $\cos X_\infty^{(1)}/\varepsilon^{1/4}$ against $Z_1/\sqrt{|Z_2|}$ gives $D = 0.00543$ ($p = 0.191$) at $\varepsilon=10^{-4}$ and $D = 0.00476$ ($p = 0.326$) at $\varepsilon=10^{-5}$.
+    \end{itemize}
   \end{itemize}
 \end{itemize}
+
+\begin{thebibliography}{9}
+
+\bibitem[BEGK04]{BEGK04}
+A.~Bovier, M.~Eckhoff, V.~Gayrard, and M.~Klein,
+\emph{Metastability in reversible diffusion processes I: sharp asymptotics for capacities and exit times},
+J.\ Eur.\ Math.\ Soc.\ \textbf{6} (2004), 399--424.
+
+\bibitem[L26]{L26}
+M.~Larsson,
+\emph{Langevin dynamics along the zero set of real-analytic potentials},
+2026, \href{https://arxiv.org/abs/2608.09840}{arXiv:2608.09840}.
+
+\bibitem[W09]{W09}
+S.~Watanabe,
+\emph{Algebraic Geometry and Statistical Learning Theory},
+Cambridge Monographs on Applied and Computational Mathematics 25, Cambridge University Press, 2009.
+
+\bibitem[W23]{W23}
+S.~Wojtowytsch,
+\emph{Stochastic gradient descent with noise of machine learning type. Part~II: continuous time analysis},
+J.\ Nonlinear Sci.\ \textbf{33} (2023), Paper No.~45, \href{https://arxiv.org/abs/2106.02588}{arXiv:2106.02588}.
+
+\end{thebibliography}
 
 \end{document}
